@@ -17,23 +17,23 @@ body {
     background: radial-gradient(
         ellipse at center,
         #10251a 0%,
-        #07130d 55%,
+        #07130d 60%,
         #020705 100%
     );
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: auto;
+    overflow-x: hidden;
     font-family: Consolas, "Courier New", monospace;
 }
 
 .scene {
-    min-height: 100vh;
     width: 100%;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 35px 5px;
+    padding: 25px 5px;
 }
 
 #tree {
@@ -41,43 +41,40 @@ body {
     flex-direction: column;
     align-items: center;
     white-space: pre;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: clamp(5px, 1.05vw, 11px);
+    font-size: clamp(5px, 1.05vw, 10px);
     font-weight: bold;
     line-height: 1.55;
 }
 
-.star {
-    color: #ffda65;
-    text-shadow: 0 0 10px #ffbf35;
-    text-align: center;
-    line-height: 1.4;
-    margin-bottom: 15px;
-}
-
 .row {
     white-space: pre;
-    text-align: left;
     height: 1.55em;
 }
 
+.star {
+    color: #ffdc66;
+    text-align: center;
+    text-shadow: 0 0 10px #ffbd38;
+    line-height: 1.45;
+    margin-bottom: 13px;
+}
+
 .green {
-    color: #55d98a;
+    color: #55dc8a;
     text-shadow: 0 0 6px #176d3c;
 }
 
 .bright {
-    color: #a5ffbd;
-    text-shadow: 0 0 7px #43d979;
+    color: #a8ffc1;
+    text-shadow: 0 0 8px #43d979;
 }
 
 .dark {
-    color: #278b50;
-    text-shadow: 0 0 5px #126333;
+    color: #278c50;
 }
 
 .gold {
-    color: #ffd45e;
+    color: #ffd45c;
     text-shadow: 0 0 8px #ffb52b;
 }
 
@@ -86,7 +83,7 @@ body {
 }
 
 .blue {
-    color: #66caff;
+    color: #68caff;
 }
 
 .trunk {
@@ -100,50 +97,60 @@ body {
     color: #65d993;
     font-size: 10px;
     letter-spacing: 4px;
-    margin-top: 16px;
+    margin-top: 15px;
 }
 
 @media (max-width: 500px) {
     #tree {
         font-size: 5px;
     }
-
     .footer {
-        font-size: 8px;
+        font-size: 7px;
     }
 }
 </style>
 </head>
 
 <body>
-
 <div class="scene">
-    <div id="tree">
+<div id="tree">
 
-        <div class="star">
+    <div class="star">
+                  *
+              * const *
+           * { STAR = 5 } *
+              * true *
                  *
-             * true *
-          * const STAR *
-             * = 5 *
-                *
-        </div>
-
     </div>
+
+</div>
 </div>
 
 <script>
 const tree = document.getElementById("tree");
 
 /*
-Cada número representa a largura de uma linha.
-Os aumentos e recuos formam os quatro níveis dos galhos.
+LARGURA DA ÁRVORE: 87 caracteres.
+
+Cada grupo representa um nível de galhos.
+Os recuos entre os grupos formam as camadas
+características de uma árvore de Natal.
 */
 
 const layers = [
-    [9, 13, 17, 21, 25],
-    [17, 23, 29, 35, 41, 47],
-    [29, 37, 45, 53, 61, 69, 77],
-    [43, 53, 63, 73, 83, 91]
+
+    // Primeira ponta
+    [9, 15, 21, 27, 33, 39],
+
+    // Segunda camada
+    [27, 33, 39, 45, 51, 57, 63],
+
+    // Terceira camada
+    [45, 51, 57, 63, 69, 75, 81],
+
+    // Camada inferior
+    [63, 69, 75, 81, 87]
+
 ];
 
 const snippets = [
@@ -169,70 +176,83 @@ const snippets = [
     'const star = true;'
 ];
 
-let snippetIndex = 0;
+let codeIndex = 0;
 let rowIndex = 0;
 
+const MAX_WIDTH = 87;
+
 /*
-Preenche uma linha inteira com código.
-Nenhum desenho ou contorno é utilizado.
+Preenche toda a largura da linha com código.
+Cada linha recebe exatamente o tamanho definido.
 */
 
-function createCodeLine(width) {
+function fillCode(width) {
 
     let content = "";
 
     while (content.length < width) {
 
-        const snippet = snippets[
-            snippetIndex % snippets.length
-        ];
+        const snippet =
+            snippets[codeIndex % snippets.length];
 
-        snippetIndex++;
+        codeIndex++;
 
-        const separator = content.length > 0 ? " " : "";
+        if (content.length > 0) {
+            content += "  ";
+        }
 
-        content += separator + snippet;
+        content += snippet;
     }
 
     return content.substring(0, width);
 }
 
 /*
-Cria as camadas de galhos.
-Cada camada começa mais estreita e termina mais larga.
+Cria uma linha centralizada dentro da grade.
 */
 
-layers.forEach((layer, layerIndex) => {
+function createRow(width) {
 
-    layer.forEach((width, index) => {
+    const row = document.createElement("div");
 
-        const line = document.createElement("div");
+    row.className = "row";
 
-        line.className = "row";
+    const indentation = Math.floor(
+        (MAX_WIDTH - width) / 2
+    );
 
-        const content = createCodeLine(width);
+    const content = fillCode(width);
 
-        line.textContent =
-            " ".repeat(Math.ceil((91 - width) / 2)) +
-            content;
+    row.textContent =
+        " ".repeat(indentation) + content;
 
-        if ((rowIndex + layerIndex) % 4 === 0) {
-            line.classList.add("bright");
-        } else if (rowIndex % 3 === 0) {
-            line.classList.add("dark");
-        } else {
-            line.classList.add("green");
-        }
+    if (rowIndex % 7 === 0) {
+        row.classList.add("bright");
+    } else if (rowIndex % 4 === 0) {
+        row.classList.add("dark");
+    } else {
+        row.classList.add("green");
+    }
 
-        tree.appendChild(line);
+    tree.appendChild(row);
 
-        rowIndex++;
+    rowIndex++;
+}
+
+/*
+Monta as quatro camadas da copa.
+*/
+
+layers.forEach(layer => {
+
+    layer.forEach(width => {
+        createRow(width);
     });
 
 });
 
 /*
-Tronco central feito de código.
+Tronco central.
 */
 
 const trunk = document.createElement("div");
@@ -240,17 +260,29 @@ const trunk = document.createElement("div");
 trunk.className = "trunk";
 
 trunk.textContent =
-`              |||
-              |||
-          const ROOT = {
-             strong: true,
-             alive: true
-          };`;
+`                  |||
+                  |||
+                  |||
+             const ROOT = {
+                strong: true,
+                alive: true
+             };`;
 
 tree.appendChild(trunk);
 
 /*
-Mensagem final.
+Base decorativa.
+*/
+
+const ornaments = document.createElement("div");
+
+ornaments.innerHTML =
+`<span class="gold">       * </span><span class="red">*</span><span class="blue"> *</span><span class="gold"> *</span>`;
+
+tree.appendChild(ornaments);
+
+/*
+Assinatura.
 */
 
 const footer = document.createElement("div");
@@ -261,6 +293,5 @@ footer.textContent = "MERRY CHRISTMAS.exe";
 tree.appendChild(footer);
 
 </script>
-
 </body>
 </html>
