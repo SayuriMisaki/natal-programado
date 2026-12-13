@@ -7,33 +7,27 @@
 <title>Christmas.exe</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(
-        ellipse at center,
-        #10251a 0%,
-        #07130d 60%,
-        #020705 100%
-    );
+    background: radial-gradient(ellipse, #10251a, #06110b 65%, #020705);
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    overflow: auto;
     font-family: Consolas, "Courier New", monospace;
 }
 
 .scene {
-    width: 100%;
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px 5px;
+    padding: 30px 8px;
+    overflow-x: auto;
 }
 
 #tree {
@@ -41,36 +35,37 @@ body {
     flex-direction: column;
     align-items: center;
     white-space: pre;
-    font-size: clamp(5px, 1.05vw, 10px);
+    font-size: clamp(5px, 1vw, 10px);
     font-weight: bold;
-    line-height: 1.55;
+    line-height: 1.5;
+    flex-shrink: 0;
+}
+
+.star {
+    color: #ffdc65;
+    text-align: center;
+    text-shadow: 0 0 10px #ffc43c;
+    margin-bottom: 12px;
+    line-height: 1.35;
 }
 
 .row {
     white-space: pre;
-    height: 1.55em;
-}
-
-.star {
-    color: #ffdc66;
-    text-align: center;
-    text-shadow: 0 0 10px #ffbd38;
-    line-height: 1.45;
-    margin-bottom: 13px;
+    height: 1.5em;
 }
 
 .green {
-    color: #55dc8a;
+    color: #55d98a;
     text-shadow: 0 0 6px #176d3c;
 }
 
 .bright {
-    color: #a8ffc1;
-    text-shadow: 0 0 8px #43d979;
+    color: #a5ffbd;
+    text-shadow: 0 0 7px #43d979;
 }
 
 .dark {
-    color: #278c50;
+    color: #27864e;
 }
 
 .gold {
@@ -78,18 +73,13 @@ body {
     text-shadow: 0 0 8px #ffb52b;
 }
 
-.red {
-    color: #ff6578;
-}
-
-.blue {
-    color: #68caff;
-}
+.red { color: #ff6578; }
+.blue { color: #68caff; }
 
 .trunk {
     color: #bd8958;
     text-align: center;
-    line-height: 1.6;
+    line-height: 1.5;
     margin-top: 5px;
 }
 
@@ -97,16 +87,7 @@ body {
     color: #65d993;
     font-size: 10px;
     letter-spacing: 4px;
-    margin-top: 15px;
-}
-
-@media (max-width: 500px) {
-    #tree {
-        font-size: 5px;
-    }
-    .footer {
-        font-size: 7px;
-    }
+    margin-top: 14px;
 }
 </style>
 </head>
@@ -115,13 +96,13 @@ body {
 <div class="scene">
 <div id="tree">
 
-    <div class="star">
-                  *
-              * const *
-           * { STAR = 5 } *
-              * true *
-                 *
-    </div>
+<div class="star">
+                    *
+                 * true *
+              * const STAR *
+                 * = 5 *
+                    *
+</div>
 
 </div>
 </div>
@@ -130,30 +111,31 @@ body {
 const tree = document.getElementById("tree");
 
 /*
-LARGURA DA ÁRVORE: 87 caracteres.
-
-Cada grupo representa um nível de galhos.
-Os recuos entre os grupos formam as camadas
-características de uma árvore de Natal.
+Cada número representa a largura de uma linha.
+Os níveis começam mais estreitos e abrem novamente,
+formando os recortes de uma árvore tradicional.
 */
 
-const layers = [
+const levels = [
+    // Ponta
+    [3, 7, 11, 15, 19, 23],
 
-    // Primeira ponta
-    [9, 15, 21, 27, 33, 39],
+    // Primeiro conjunto de galhos
+    [13, 19, 25, 31, 37, 43],
 
-    // Segunda camada
-    [27, 33, 39, 45, 51, 57, 63],
+    // Segundo conjunto
+    [25, 33, 41, 49, 57, 65],
 
-    // Terceira camada
-    [45, 51, 57, 63, 69, 75, 81],
+    // Terceiro conjunto
+    [39, 47, 55, 63, 71, 79],
 
-    // Camada inferior
-    [63, 69, 75, 81, 87]
-
+    // Base da copa
+    [53, 61, 69, 77, 85, 93]
 ];
 
-const snippets = [
+const MAX = 93;
+
+const code = [
     'const tree = new Evergreen();',
     'branches.push("evergreen");',
     'if (winter) { grow("pine"); }',
@@ -164,7 +146,7 @@ const snippets = [
     'tree.decorate("beautiful");',
     'while (hope) { keepShining(); }',
     'import { magic } from "winter";',
-    'branches.map(b => b.glow());',
+    'branches.map(branch => branch.glow());',
     'const love = Infinity;',
     'if (December) celebrate();',
     'tree.render("Christmas");',
@@ -173,92 +155,70 @@ const snippets = [
     'function grow() { return "pine"; }',
     'tree.add("light", "hope", "love");',
     'console.log("Peace & Love");',
-    'const star = true;'
+    'const star = true;',
+    'let magic = "December";',
+    'forest.forEach(tree => tree.shine());',
+    'const winter = new Season();'
 ];
 
 let codeIndex = 0;
 let rowIndex = 0;
 
-const MAX_WIDTH = 87;
+function getCode(width) {
+    let result = "";
 
-/*
-Preenche toda a largura da linha com código.
-Cada linha recebe exatamente o tamanho definido.
-*/
-
-function fillCode(width) {
-
-    let content = "";
-
-    while (content.length < width) {
-
-        const snippet =
-            snippets[codeIndex % snippets.length];
-
+    while (result.length < width) {
+        let next = code[codeIndex % code.length];
         codeIndex++;
 
-        if (content.length > 0) {
-            content += "  ";
-        }
-
-        content += snippet;
+        if (result.length > 0) result += "  ";
+        result += next;
     }
 
-    return content.substring(0, width);
+    return result.slice(0, width);
 }
 
-/*
-Cria uma linha centralizada dentro da grade.
-*/
-
-function createRow(width) {
-
+function addRow(width, level, position) {
     const row = document.createElement("div");
-
     row.className = "row";
 
-    const indentation = Math.floor(
-        (MAX_WIDTH - width) / 2
-    );
-
-    const content = fillCode(width);
+    const indent = Math.floor((MAX - width) / 2);
 
     row.textContent =
-        " ".repeat(indentation) + content;
+        " ".repeat(indent) + getCode(width);
 
-    if (rowIndex % 7 === 0) {
+    if (rowIndex % 6 === 0) {
         row.classList.add("bright");
-    } else if (rowIndex % 4 === 0) {
+    } else if (rowIndex % 3 === 0) {
         row.classList.add("dark");
     } else {
         row.classList.add("green");
     }
 
     tree.appendChild(row);
-
     rowIndex++;
 }
 
-/*
-Monta as quatro camadas da copa.
-*/
-
-layers.forEach(layer => {
-
-    layer.forEach(width => {
-        createRow(width);
+// Montagem das camadas.
+levels.forEach((level, levelIndex) => {
+    level.forEach((width, position) => {
+        addRow(width, levelIndex, position);
     });
-
 });
 
-/*
-Tronco central.
-*/
+// Enfeites de código.
+const decorations = document.createElement("div");
+decorations.className = "row";
+decorations.innerHTML =
+    '<span class="gold">      * const GOLD = true; </span>' +
+    '<span class="red"> * RED </span>' +
+    '<span class="blue"> * BLUE *</span>';
 
+tree.appendChild(decorations);
+
+// Tronco.
 const trunk = document.createElement("div");
-
 trunk.className = "trunk";
-
 trunk.textContent =
 `                  |||
                   |||
@@ -270,26 +230,10 @@ trunk.textContent =
 
 tree.appendChild(trunk);
 
-/*
-Base decorativa.
-*/
-
-const ornaments = document.createElement("div");
-
-ornaments.innerHTML =
-`<span class="gold">       * </span><span class="red">*</span><span class="blue"> *</span><span class="gold"> *</span>`;
-
-tree.appendChild(ornaments);
-
-/*
-Assinatura.
-*/
-
+// Rodapé.
 const footer = document.createElement("div");
-
 footer.className = "footer";
 footer.textContent = "MERRY CHRISTMAS.exe";
-
 tree.appendChild(footer);
 
 </script>
