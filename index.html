@@ -17,7 +17,7 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #030a0f;
+    background: #030b10;
 }
 
 canvas {
@@ -35,66 +35,62 @@ canvas {
 const canvas = document.getElementById("arvore");
 const ctx = canvas.getContext("2d");
 
-let W, H;
+let W, H, seed;
 
 const codigos = [
     "function christmas() {",
     "const natal = true;",
     "console.log('Merry Christmas');",
     "git push origin natal",
-    "while (snowing) {",
-    "let happiness = infinity;",
     "if (love) celebrate();",
-    "import { magic } from 'christmas';",
+    "let happiness = infinity;",
+    "import { magic }",
     "return new Year();",
-    "document.createElement('magic');",
-    "for (let star of sky) shine(star);",
-    "class Christmas extends Magic {",
-    "npm install happiness",
-    "const wishes = ['love', 'peace'];",
-    "try { celebrate(); }",
+    "while (snowing) {",
     "await christmas();",
-    "function spreadJoy() { }",
+    "function spreadJoy()",
+    "npm install happiness",
+    "const wishes = ['love'];",
+    "try { celebrate(); }",
     "git commit -m 'Christmas'",
-    "let dreams = true;",
-    "const future = await dreams;",
-    "function makeAWish() {",
-    "if (year === 2027) {",
+    "010101010101",
+    "class Christmas {",
+    "const future = dreams;",
+    "document.createElement()",
+    "for (let star of sky)",
+    "const magic = true;",
     "return happiness;",
-    "while (true) { love(); }",
-    "const tree = new Particle();",
-    "010101010101010",
-    "const magic = new Christmas();",
-    "git branch -M natal",
+    "if (year === 2027)",
+    "function makeAWish()",
     "console.log('✨');",
-    "const joy = await create();"
-];
-
-const cores = [
-    "#baff9e",
-    "#6effa0",
-    "#d0ffc0",
-    "#48e99d",
-    "#a2ffc9",
-    "#7dffb4",
-    "#42d995"
+    "let dreams = true;",
+    "const snow = new Particle();",
+    "git branch -M natal",
+    "await createMagic();",
+    "const joy = 'Christmas';"
 ];
 
 const simbolos = [
     "{ }", "</>", "()", "[]",
-    "=>", "&&", "++", "01",
-    "0x", "λ", "git", "const"
+    "=>", "&&", "++", "01"
 ];
 
-// Gerador aleatório fixo para manter a árvore estática
-let seed = 123456;
+const cores = [
+    "#aaff91",
+    "#73ff9e",
+    "#c5ffb7",
+    "#55e9a3",
+    "#9affc7",
+    "#d0ffae"
+];
 
-function aleatorio() {
+// Aleatoriedade fixa: nada muda de posição
+function random() {
     seed = (seed * 16807) % 2147483647;
     return (seed - 1) / 2147483646;
 }
 
-// Dimensões
+// Configuração da tela
 function ajustarTela() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -111,27 +107,25 @@ function ajustarTela() {
 
 // Fundo
 function desenharFundo() {
-    const fundo = ctx.createLinearGradient(0, 0, 0, H);
+    const gradiente = ctx.createLinearGradient(0, 0, 0, H);
 
-    fundo.addColorStop(0, "#071118");
-    fundo.addColorStop(0.5, "#020a10");
-    fundo.addColorStop(1, "#07151b");
+    gradiente.addColorStop(0, "#071118");
+    gradiente.addColorStop(0.5, "#020a10");
+    gradiente.addColorStop(1, "#07151b");
 
-    ctx.fillStyle = fundo;
+    ctx.fillStyle = gradiente;
     ctx.fillRect(0, 0, W, H);
 
-    // Pequenas partículas ao redor
-    for (let i = 0; i < 150; i++) {
-        const x = aleatorio() * W;
-        const y = aleatorio() * H;
-
-        ctx.beginPath();
-        ctx.arc(x, y, 0.5 + aleatorio() * 1.2, 0, Math.PI * 2);
+    for (let i = 0; i < 125; i++) {
+        const x = random() * W;
+        const y = random() * H;
 
         ctx.fillStyle = i % 3 === 0
-            ? "rgba(66,220,200,0.45)"
-            : "rgba(100,180,190,0.20)";
+            ? "rgba(65,220,200,0.38)"
+            : "rgba(90,170,180,0.19)";
 
+        ctx.beginPath();
+        ctx.arc(x, y, 0.5 + random(), 0, Math.PI * 2);
         ctx.fill();
     }
 }
@@ -141,16 +135,15 @@ function desenharEstrela(x, y) {
     ctx.save();
     ctx.translate(x, y);
 
-    // Brilho externo
-    const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 115);
+    const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 110);
 
-    aura.addColorStop(0, "rgba(255,255,235,0.95)");
-    aura.addColorStop(0.12, "rgba(255,220,120,0.45)");
-    aura.addColorStop(0.4, "rgba(255,185,50,0.12)");
-    aura.addColorStop(1, "rgba(255,185,50,0)");
+    aura.addColorStop(0, "rgba(255,255,240,0.95)");
+    aura.addColorStop(0.15, "rgba(255,220,120,0.42)");
+    aura.addColorStop(0.45, "rgba(255,190,50,0.10)");
+    aura.addColorStop(1, "rgba(255,190,50,0)");
 
     ctx.fillStyle = aura;
-    ctx.fillRect(-120, -120, 240, 240);
+    ctx.fillRect(-115, -115, 230, 230);
 
     // Raios principais
     for (let i = 0; i < 8; i++) {
@@ -165,13 +158,13 @@ function desenharEstrela(x, y) {
 
         raio.addColorStop(0, "rgba(255,210,100,0)");
         raio.addColorStop(0.5, "#ffffff");
-        raio.addColorStop(0.55, "#ffe6a0");
+        raio.addColorStop(0.56, "#ffe6a0");
         raio.addColorStop(1, "rgba(255,210,100,0)");
 
         ctx.strokeStyle = raio;
-        ctx.lineWidth = i % 2 === 0 ? 1.8 : 1;
-        ctx.shadowBlur = 22;
+        ctx.lineWidth = i % 2 === 0 ? 1.7 : 1;
         ctx.shadowColor = "#ffd15e";
+        ctx.shadowBlur = 22;
 
         ctx.beginPath();
         ctx.moveTo(0, -comprimento);
@@ -181,35 +174,28 @@ function desenharEstrela(x, y) {
         ctx.restore();
     }
 
-    // Raios finos ao redor
-    for (let i = 0; i < 32; i++) {
-        const angulo = i * Math.PI * 2 / 32;
-        const inicio = 20;
-        const fim = 28 + (i % 4) * 5;
+    // Raios menores
+    for (let i = 0; i < 28; i++) {
+        const a = i * Math.PI * 2 / 28;
 
-        ctx.strokeStyle = "rgba(255,225,150,0.9)";
+        ctx.strokeStyle = "#ffe6a4";
         ctx.lineWidth = 0.8;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "#ffdc70";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#ffd36b";
 
         ctx.beginPath();
-        ctx.moveTo(
-            Math.cos(angulo) * inicio,
-            Math.sin(angulo) * inicio
-        );
-        ctx.lineTo(
-            Math.cos(angulo) * fim,
-            Math.sin(angulo) * fim
-        );
+        ctx.moveTo(Math.cos(a) * 19, Math.sin(a) * 19);
+        ctx.lineTo(Math.cos(a) * (30 + i % 4 * 5),
+                   Math.sin(a) * (30 + i % 4 * 5));
         ctx.stroke();
     }
 
-    // Núcleo branco
+    // Núcleo
     const centro = ctx.createRadialGradient(0, 0, 0, 0, 0, 22);
 
     centro.addColorStop(0, "#ffffff");
-    centro.addColorStop(0.2, "#fffde5");
-    centro.addColorStop(0.5, "#ffe18a");
+    centro.addColorStop(0.3, "#fffde2");
+    centro.addColorStop(0.65, "#ffe18b");
     centro.addColorStop(1, "rgba(255,190,50,0)");
 
     ctx.fillStyle = centro;
@@ -223,205 +209,200 @@ function desenharEstrela(x, y) {
     ctx.restore();
 }
 
-// Formato de pinheiro com galhos em camadas
-function desenharSilhueta(cx, topo, largura, altura) {
-    const direita = [];
-    const esquerda = [];
+// Largura da árvore em cada altura
+function larguraNaAltura(progresso, larguraMaxima) {
+    const triangular = Math.pow(progresso, 0.92);
 
-    const niveis = 5;
+    // Pequenas irregularidades nos galhos
+    const galhos = 1 + 0.045 * Math.sin(progresso * Math.PI * 10);
 
-    for (let nivel = 0; nivel < niveis; nivel++) {
-        const inicio = nivel / niveis;
-        const fim = (nivel + 1) / niveis;
-
-        // Cada nível tem galhos próprios
-        const larguraNivel = largura * (0.19 + fim * 0.81);
-        const yInicio = topo + inicio * altura;
-        const yFim = topo + fim * altura;
-
-        if (nivel === 0) {
-            direita.push([cx, topo]);
-        }
-
-        direita.push([cx + larguraNivel * 0.42, yInicio + altura * 0.025]);
-        direita.push([cx + larguraNivel * 0.50, yFim - altura * 0.035]);
-        direita.push([cx + larguraNivel * 0.39, yFim - altura * 0.005]);
-
-        esquerda.push([cx - larguraNivel * 0.39, yFim - altura * 0.005]);
-        esquerda.push([cx - larguraNivel * 0.50, yFim - altura * 0.035]);
-        esquerda.push([cx - larguraNivel * 0.42, yInicio + altura * 0.025]);
-    }
-
-    ctx.beginPath();
-    ctx.moveTo(cx, topo);
-
-    direita.forEach(p => ctx.lineTo(p[0], p[1]));
-
-    ctx.lineTo(cx, topo + altura);
-
-    esquerda.reverse().forEach(p => ctx.lineTo(p[0], p[1]));
-
-    ctx.closePath();
+    return larguraMaxima * triangular * galhos;
 }
 
-// Códigos dentro da árvore
-function desenharCodigos(cx, topo, largura, altura) {
-    ctx.save();
+// Construção dos códigos
+function desenharArvore(cx, topo, base, larguraMaxima) {
+    const altura = base - topo;
 
-    // Recorta os códigos no formato da árvore
-    desenharSilhueta(cx, topo, largura, altura);
-    ctx.clip();
+    const tamanhoFonte = W < 500 ? 6.2 : 8.2;
+    const espacamento = W < 500 ? 3 : 5;
+    const alturaLinha = W < 500 ? 9 : 11;
 
-    const linhas = 52;
-    const fonteBase = W < 450 ? 6.2 : 9;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
 
-    for (let linha = 0; linha < linhas; linha++) {
-        const progresso = linha / (linhas - 1);
+    // Linhas organizadas de cima para baixo
+    const quantidadeLinhas = Math.floor(altura / alturaLinha);
+
+    for (let linha = 0; linha < quantidadeLinhas; linha++) {
+        const progresso = (linha + 1) / quantidadeLinhas;
 
         const y = topo + progresso * altura;
 
-        // Largura cresce do topo até a base
-        const larguraLinha = largura * (0.12 + progresso * 0.88);
+        const meiaLargura = larguraNaAltura(
+            progresso,
+            larguraMaxima / 2
+        );
 
-        // Densidade crescente
-        const quantidade = Math.floor(2 + progresso * 5);
+        const esquerda = cx - meiaLargura;
+        const direita = cx + meiaLargura;
 
-        for (let j = 0; j < quantidade; j++) {
-            const posicao = (j + aleatorio()) / quantidade - 0.5;
+        ctx.font = `${tamanhoFonte}px monospace`;
 
-            const x = cx + posicao * larguraLinha * 1.65;
+        // Cada linha começa dentro da árvore
+        let x = esquerda + random() * 5;
+        let contador = 0;
 
+        while (x < direita - 12 && contador < 100) {
             const codigo = codigos[
-                Math.floor(aleatorio() * codigos.length)
+                Math.floor(random() * codigos.length)
             ];
 
-            const tamanho = fonteBase * (0.85 + aleatorio() * 0.5);
-
-            ctx.font = `${tamanho}px monospace`;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-
-            ctx.fillStyle = cores[
-                Math.floor(aleatorio() * cores.length)
+            const cor = cores[
+                Math.floor(random() * cores.length)
             ];
 
-            ctx.globalAlpha = 0.58 + aleatorio() * 0.38;
-            ctx.shadowBlur = 5;
-            ctx.shadowColor = "#39ff8c";
+            const larguraTexto = ctx.measureText(codigo).width;
 
-            ctx.fillText(codigo, x, y);
+            // Não permite que um código ultrapasse a borda
+            if (x + larguraTexto <= direita) {
+                ctx.globalAlpha = 0.65 + random() * 0.3;
+                ctx.fillStyle = cor;
+
+                ctx.shadowColor = "#35ff8c";
+                ctx.shadowBlur = 5;
+
+                ctx.fillText(codigo, x, y);
+
+                x += larguraTexto + espacamento + random() * 5;
+            } else {
+                break;
+            }
+
+            contador++;
         }
 
-        // Caracteres extras entre os códigos
-        if (linha % 2 === 0) {
-            for (let j = 0; j < 3; j++) {
-                const x = cx + (aleatorio() - 0.5) * larguraLinha;
+        // Pequenos caracteres nas extremidades
+        if (linha % 3 === 0 && progresso > 0.12) {
+            ctx.font = `${tamanhoFonte}px monospace`;
+            ctx.globalAlpha = 0.8;
+            ctx.fillStyle = "#76ffc0";
 
-                ctx.font = `${fonteBase + 1}px monospace`;
-                ctx.fillStyle = cores[Math.floor(aleatorio() * cores.length)];
-                ctx.globalAlpha = 0.8;
+            ctx.fillText(
+                random() > 0.5 ? "}" : "{",
+                esquerda + 2,
+                y
+            );
 
-                ctx.fillText(
-                    simbolos[Math.floor(aleatorio() * simbolos.length)],
-                    x,
-                    y + 3
-                );
-            }
+            ctx.fillText(
+                random() > 0.5 ? "/" : ">",
+                direita - 9,
+                y
+            );
         }
     }
 
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
-    ctx.restore();
 }
 
-// Símbolos luminosos maiores
-function desenharSimbolos(cx, topo, largura, altura) {
+// Símbolos grandes, sempre dentro da árvore
+function desenharSimbolos(cx, topo, base, larguraMaxima) {
     const elementos = [
-        { x: -0.36, y: 0.29, t: "{ }", c: "#b6ff83" },
-        { x: 0.35, y: 0.36, t: "</>", c: "#62ffe0" },
-        { x: -0.43, y: 0.53, t: "[]", c: "#ffe38c" },
-        { x: 0.39, y: 0.57, t: "()", c: "#54ffcf" },
-        { x: -0.30, y: 0.72, t: "{ }", c: "#a5ff7d" },
-        { x: 0.30, y: 0.76, t: "</>", c: "#5dffb7" },
-        { x: -0.12, y: 0.87, t: "[]", c: "#f9e58c" },
-        { x: 0.15, y: 0.91, t: "{}", c: "#70ffd0" }
+        { p: 0.22, lado: -0.48, texto: "{ }", cor: "#b8ff91" },
+        { p: 0.30, lado: 0.42, texto: "</>", cor: "#54ffe0" },
+        { p: 0.44, lado: -0.55, texto: "[]", cor: "#ffe38c" },
+        { p: 0.52, lado: 0.50, texto: "()", cor: "#62ffd2" },
+        { p: 0.68, lado: -0.48, texto: "{ }", cor: "#b8ff91" },
+        { p: 0.73, lado: 0.42, texto: "</>", cor: "#54ffe0" },
+        { p: 0.86, lado: -0.30, texto: "[]", cor: "#ffe38c" }
     ];
 
     elementos.forEach(item => {
-        ctx.font = `bold ${W < 450 ? 13 : 18}px monospace`;
+        const meiaLargura = larguraNaAltura(
+            item.p,
+            larguraMaxima / 2
+        );
+
+        const x = cx + item.lado * meiaLargura;
+        const y = topo + item.p * (base - topo);
+
+        ctx.font = `bold ${W < 500 ? 12 : 17}px monospace`;
         ctx.textAlign = "center";
 
-        ctx.fillStyle = item.c;
+        ctx.fillStyle = item.cor;
         ctx.shadowBlur = 13;
-        ctx.shadowColor = item.c;
+        ctx.shadowColor = item.cor;
 
-        ctx.fillText(
-            item.t,
-            cx + item.x * largura,
-            topo + item.y * altura
-        );
+        ctx.fillText(item.texto, x, y);
     });
 
     ctx.shadowBlur = 0;
 }
 
-// Pequenos códigos soltos ao redor
-function desenharAmbiente(cx, topo, largura, altura) {
+// Tronco discreto
+function desenharTronco(cx, base) {
+    ctx.textAlign = "center";
+    ctx.font = "8px monospace";
+
+    ctx.fillStyle = "#7dffb3";
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = "#36ff8a";
+
+    ctx.fillText("{ code }", cx, base + 8);
+    ctx.fillText("||  ||", cx, base + 18);
+
+    ctx.shadowBlur = 0;
+}
+
+// Códigos discretos ao redor
+function desenharAmbiente(cx, topo, base, larguraMaxima) {
     const itens = [
-        [-0.65, 0.23, "const"],
-        [0.68, 0.25, "git"],
-        [-0.72, 0.48, "0x"],
-        [0.73, 0.51, "&&"],
-        [-0.63, 0.72, "{ }"],
-        [0.66, 0.77, "[]"],
-        [-0.55, 0.88, "01"],
-        [0.56, 0.89, "</>"]
+        [-0.9, 0.20, "const"],
+        [0.9, 0.24, "git"],
+        [-0.85, 0.43, "0x"],
+        [0.87, 0.50, "&&"],
+        [-0.92, 0.67, "{ }"],
+        [0.91, 0.73, "[]"]
     ];
 
     ctx.font = "9px monospace";
     ctx.textAlign = "center";
 
     itens.forEach((item, i) => {
+        ctx.globalAlpha = 0.38;
         ctx.fillStyle = cores[i % cores.length];
-        ctx.globalAlpha = 0.45;
-
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = "#39ff9c";
 
         ctx.fillText(
             item[2],
-            cx + item[0] * largura,
-            topo + item[1] * altura
+            cx + item[0] * larguraMaxima / 2,
+            topo + item[1] * (base - topo)
         );
     });
 
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
 }
 
 // Terminal
 function desenharTerminal() {
     const texto = "> git push origin natal";
-
-    const tamanho = W < 450 ? 15 : 23;
+    const tamanho = W < 500 ? 15 : 23;
 
     ctx.font = `bold ${tamanho}px monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    ctx.fillStyle = "#b3ffbd";
-    ctx.shadowBlur = 17;
-    ctx.shadowColor = "#39ff8a";
+    ctx.fillStyle = "#b4ffbd";
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = "#35ff8a";
 
     ctx.fillText(texto, W / 2, H * 0.925);
 
     const larguraTexto = ctx.measureText(texto).width;
 
-    ctx.fillStyle = "#d5ffe0";
+    ctx.fillStyle = "#e0ffe5";
 
     ctx.fillRect(
-        W / 2 + larguraTexto / 2 + 4,
+        W / 2 + larguraTexto / 2 + 5,
         H * 0.925 - tamanho / 2,
         3,
         tamanho
@@ -430,45 +411,46 @@ function desenharTerminal() {
     ctx.shadowBlur = 0;
 }
 
-// Renderização
+// Desenho final
 function desenhar() {
     seed = 123456;
 
     desenharFundo();
 
-    const centro = W / 2;
+    const cx = W / 2;
 
-    // Dimensões proporcionais
     const topo = H * 0.205;
-    const altura = H * 0.665;
+    const base = H * 0.835;
 
-    const largura = Math.min(W * 0.94, H * 0.83);
+    const larguraMaxima = Math.min(
+        W * 0.90,
+        H * 0.83
+    );
 
-    desenharCodigos(
-        centro,
+    desenharArvore(
+        cx,
         topo,
-        largura,
-        altura
+        base,
+        larguraMaxima
     );
 
     desenharSimbolos(
-        centro,
+        cx,
         topo,
-        largura,
-        altura
+        base,
+        larguraMaxima
     );
+
+    desenharTronco(cx, base);
 
     desenharAmbiente(
-        centro,
+        cx,
         topo,
-        largura,
-        altura
+        base,
+        larguraMaxima
     );
 
-    desenharEstrela(
-        centro,
-        H * 0.145
-    );
+    desenharEstrela(cx, H * 0.145);
 
     desenharTerminal();
 }
