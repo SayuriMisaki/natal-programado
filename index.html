@@ -8,15 +8,18 @@
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at center, #10271c, #06110c 65%, #020705);
+    background: radial-gradient(
+        ellipse at center,
+        #10251a 0%,
+        #07130d 55%,
+        #020705 100%
+    );
     display: flex;
     justify-content: center;
     align-items: center;
@@ -25,78 +28,88 @@ body {
 }
 
 .scene {
-    width: 100%;
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px 8px;
+    padding: 35px 5px;
 }
 
-.tree {
+#tree {
     display: flex;
     flex-direction: column;
     align-items: center;
     white-space: pre;
-    text-align: center;
-    font-size: clamp(7px, 1.25vw, 12px);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(5px, 1.05vw, 11px);
+    font-weight: bold;
     line-height: 1.55;
-    font-weight: 600;
-    text-shadow: 0 0 8px rgba(55, 255, 125, .35);
 }
 
 .star {
-    color: #ffd95a;
-    text-shadow: 0 0 12px #ffcf40;
-    line-height: 1.35;
-    margin-bottom: 8px;
+    color: #ffda65;
+    text-shadow: 0 0 10px #ffbf35;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 15px;
 }
 
-.crown {
-    color: #83ffac;
+.row {
+    white-space: pre;
+    text-align: left;
+    height: 1.55em;
 }
 
-.branch {
-    color: #4cdb83;
-}
-
-.deep {
-    color: #229b58;
+.green {
+    color: #55d98a;
+    text-shadow: 0 0 6px #176d3c;
 }
 
 .bright {
-    color: #b5ffca;
+    color: #a5ffbd;
+    text-shadow: 0 0 7px #43d979;
 }
 
-.orb {
-    color: #ffd75e;
-    text-shadow: 0 0 8px #ffcc45;
+.dark {
+    color: #278b50;
+    text-shadow: 0 0 5px #126333;
+}
+
+.gold {
+    color: #ffd45e;
+    text-shadow: 0 0 8px #ffb52b;
 }
 
 .red {
-    color: #ff6475;
-    text-shadow: 0 0 8px #ff465c;
+    color: #ff6578;
 }
 
 .blue {
-    color: #65caff;
-    text-shadow: 0 0 8px #45baff;
+    color: #66caff;
 }
 
 .trunk {
     color: #bd8958;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 5px;
 }
 
 .footer {
-    color: #64db91;
+    color: #65d993;
     font-size: 10px;
     letter-spacing: 4px;
-    margin-top: 12px;
+    margin-top: 16px;
 }
 
 @media (max-width: 500px) {
-    .tree {
-        font-size: 6px;
+    #tree {
+        font-size: 5px;
+    }
+
+    .footer {
+        font-size: 8px;
     }
 }
 </style>
@@ -105,115 +118,149 @@ body {
 <body>
 
 <div class="scene">
-<div class="tree">
+    <div id="tree">
 
-<!-- ESTRELA FEITA COM CÓDIGO -->
-<div class="star">
-             * const *
-          + true.STAR + 
-       * { STAR = 5 } *
-          + return +
-             *
+        <div class="star">
+                 *
+             * true *
+          * const STAR *
+             * = 5 *
+                *
+        </div>
+
+    </div>
 </div>
 
-<!-- COPA SUPERIOR -->
-<div class="crown">
-                  const tree = {
-             branches.push("evergreen");
-          if (winter) { grow("pine"); }
-       let christmas = true; const lights = [];
-    function createMagic() { return "Christmas"; }
-       branches.map(branch => branch.glow());
-          console.log("Merry Christmas");
-             const forest = new Tree();
-</div>
+<script>
+const tree = document.getElementById("tree");
 
-<!-- SEGUNDA CAMADA -->
-<div class="branch">
-       if (season === "winter") {
-    const branches = ["pine", "fir", "spruce"];
-       for (let i = 0; i &lt; branches.length; i++) {
-    tree.grow(branches[i]); const light = true;
-       import { joy } from "christmas";
-    branches.push("hope", "peace", "love");
-       while (stars.shine) { keepGrowing(); }
-    const ornaments = ["gold", "red", "blue"];
-       console.log("Let it snow!");
-          tree.render("evergreen");
-       }
-</div>
+/*
+Cada número representa a largura de uma linha.
+Os aumentos e recuos formam os quatro níveis dos galhos.
+*/
 
-<!-- TERCEIRA CAMADA -->
-<div class="branch">
-    const christmasTree = new Evergreen();
-       branches.forEach(branch => {
-    branch.add("light"); branch.add("magic");
-       if (December) celebrate();
-    const snow = { falling: true, cold: false };
-       function spreadJoy() { return true; }
-    tree.decorate(["*","+", "0101"]);
-       let winter = new Season("December");
-    for (const light of christmasLights) {
-       light.turnOn(); light.glow();
+const layers = [
+    [9, 13, 17, 21, 25],
+    [17, 23, 29, 35, 41, 47],
+    [29, 37, 45, 53, 61, 69, 77],
+    [43, 53, 63, 73, 83, 91]
+];
+
+const snippets = [
+    'const tree = new Evergreen();',
+    'branches.push("evergreen");',
+    'if (winter) { grow("pine"); }',
+    'let christmas = true;',
+    'function spreadJoy() { return true; }',
+    'console.log("Merry Christmas");',
+    'const lights = [true, true];',
+    'tree.decorate("beautiful");',
+    'while (hope) { keepShining(); }',
+    'import { magic } from "winter";',
+    'branches.map(b => b.glow());',
+    'const love = Infinity;',
+    'if (December) celebrate();',
+    'tree.render("Christmas");',
+    '01010101 01010101 01010101',
+    'const snow = { falling: true };',
+    'function grow() { return "pine"; }',
+    'tree.add("light", "hope", "love");',
+    'console.log("Peace & Love");',
+    'const star = true;'
+];
+
+let snippetIndex = 0;
+let rowIndex = 0;
+
+/*
+Preenche uma linha inteira com código.
+Nenhum desenho ou contorno é utilizado.
+*/
+
+function createCodeLine(width) {
+
+    let content = "";
+
+    while (content.length < width) {
+
+        const snippet = snippets[
+            snippetIndex % snippets.length
+        ];
+
+        snippetIndex++;
+
+        const separator = content.length > 0 ? " " : "";
+
+        content += separator + snippet;
     }
-       console.log("Peace & Love");
-    const memories = await createMemories();
-       tree.setColor("#16864b");
-    }
-</div>
 
-<!-- CAMADA INFERIOR -->
-<div class="deep">
-const forest = new Array("pine", "fir", "spruce");
-    while (christmas === true) {
-tree.branches.push("evergreen", "snow", "light");
-    function makeAWish() { return "Believe"; }
-const code = "010101010101010101010101010101";
-    if (heart.isHappy()) { spreadLove(); }
-tree.decorate(["gold", "silver", "red", "blue"]);
-    const magic = new ChristmasMagic();
-console.log("01001000 01001111 01001100 01001001");
-    for (let i = 0; i &lt; infinity; i++) {
-        tree.keepShining();
-    }
-const season = "The most wonderful time";
-    return christmas;
+    return content.substring(0, width);
 }
-</div>
 
-<!-- ENFEITES EM CÓDIGO -->
-<div class="bright">
-       const star = true;   const light = 0xFF;
-    01010101   let hope = true;   01010101
-       tree.glow();       tree.shine();
-    const joy = "Christmas"; const love = true;
-       if (snow) celebrate(); 
-    01001010   01010101   01001010
-</div>
+/*
+Cria as camadas de galhos.
+Cada camada começa mais estreita e termina mais larga.
+*/
 
-<!-- BOLINHAS -->
-<div>
-<span class="orb">      * const GOLD = true;      </span>
-<span class="red">  * let redLight = true;  </span>
-<span class="blue">     * const BLUE = 0xFF;    </span>
-<span class="orb"> * ornaments.push("gold"); * </span>
-</div>
+layers.forEach((layer, layerIndex) => {
 
-<!-- TRONCO -->
-<div class="trunk">
-              const trunk = {
-                  wood: true,
-                  roots: "strong",
-                  age: Infinity
-              };
-</div>
+    layer.forEach((width, index) => {
 
-<div class="footer">
-MERRY CHRISTMAS.exe
-</div>
+        const line = document.createElement("div");
 
-</div>
-</div>
+        line.className = "row";
+
+        const content = createCodeLine(width);
+
+        line.textContent =
+            " ".repeat(Math.ceil((91 - width) / 2)) +
+            content;
+
+        if ((rowIndex + layerIndex) % 4 === 0) {
+            line.classList.add("bright");
+        } else if (rowIndex % 3 === 0) {
+            line.classList.add("dark");
+        } else {
+            line.classList.add("green");
+        }
+
+        tree.appendChild(line);
+
+        rowIndex++;
+    });
+
+});
+
+/*
+Tronco central feito de código.
+*/
+
+const trunk = document.createElement("div");
+
+trunk.className = "trunk";
+
+trunk.textContent =
+`              |||
+              |||
+          const ROOT = {
+             strong: true,
+             alive: true
+          };`;
+
+tree.appendChild(trunk);
+
+/*
+Mensagem final.
+*/
+
+const footer = document.createElement("div");
+
+footer.className = "footer";
+footer.textContent = "MERRY CHRISTMAS.exe";
+
+tree.appendChild(footer);
+
+</script>
 
 </body>
 </html>
