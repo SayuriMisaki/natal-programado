@@ -4,39 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas.exe | Git Natal</title>
+<title>Christmas.exe</title>
 
 <style>
-* {
+* { box-sizing: border-box; }
+
+html, body {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    width: 100%;
+    min-height: 100%;
+    background: #020807;
 }
 
 body {
-    min-height: 100vh;
-    background: #020807;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow: auto;
     font-family: Consolas, monospace;
 }
 
 .poster {
-    width: min(100vw, 520px);
-    aspect-ratio: 440 / 850;
-    max-height: 100vh;
     position: relative;
-    background: #04100d;
+    width: min(100vw, 520px, 61.18vh);
+    aspect-ratio: 440 / 850;
+    background: #030b09;
     overflow: hidden;
-    box-shadow: 0 0 60px #001a12;
+    box-shadow: 0 0 65px #001b13;
 }
 
 canvas {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
 }
 </style>
 </head>
@@ -44,24 +45,16 @@ canvas {
 <body>
 
 <div class="poster">
-    <canvas id="christmas"></canvas>
+    <canvas id="art"></canvas>
 </div>
 
 <script>
-const canvas = document.getElementById("christmas");
+const canvas = document.getElementById("art");
 const ctx = canvas.getContext("2d");
 
 const W = 440;
 const H = 850;
 
-const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-canvas.width = W * dpr;
-canvas.height = H * dpr;
-
-ctx.scale(dpr, dpr);
-
-// Gerador aleatório reproduzível
 let seed = 20261225;
 
 function random() {
@@ -73,66 +66,110 @@ function rand(min, max) {
     return min + random() * (max - min);
 }
 
-// ------------------------------------------------
+function choose(array) {
+    return array[Math.floor(random() * array.length)];
+}
+
+// ================================================
+// ÁRVORE: SILHUETA DE GALHOS EM CAMADAS
+// ================================================
+
+function treePath() {
+    const p = new Path2D();
+
+    p.moveTo(220, 155);
+
+    // Ponta superior
+    p.lineTo(242, 207);
+    p.lineTo(270, 207);
+    p.lineTo(249, 237);
+
+    // Primeiro conjunto de galhos
+    p.lineTo(300, 268);
+    p.lineTo(266, 297);
+    p.lineTo(325, 330);
+    p.lineTo(279, 363);
+
+    // Segundo conjunto
+    p.lineTo(350, 402);
+    p.lineTo(292, 441);
+    p.lineTo(375, 484);
+    p.lineTo(295, 524);
+
+    // Terceiro conjunto
+    p.lineTo(395, 570);
+    p.lineTo(286, 620);
+
+    // Tronco superior da copa
+    p.lineTo(286, 638);
+    p.lineTo(154, 638);
+    p.lineTo(154, 620);
+
+    // Lado esquerdo
+    p.lineTo(45, 570);
+    p.lineTo(145, 524);
+    p.lineTo(65, 484);
+    p.lineTo(148, 441);
+    p.lineTo(90, 402);
+    p.lineTo(161, 363);
+    p.lineTo(115, 330);
+    p.lineTo(174, 297);
+    p.lineTo(140, 268);
+    p.lineTo(191, 237);
+    p.lineTo(170, 207);
+    p.lineTo(198, 207);
+
+    p.closePath();
+    return p;
+}
+
+const silhouette = treePath();
+
+// ================================================
 // FUNDO
-// ------------------------------------------------
+// ================================================
 
-function drawBackground() {
-
+function background() {
     const bg = ctx.createRadialGradient(
-        220, 390, 10,
-        220, 400, 510
+        220, 390, 15,
+        220, 410, 520
     );
 
     bg.addColorStop(0, "#10251b");
-    bg.addColorStop(0.48, "#07150f");
+    bg.addColorStop(.42, "#09170f");
     bg.addColorStop(1, "#020807");
 
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Brilho central atrás da árvore
     const glow = ctx.createRadialGradient(
-        220, 420, 5,
-        220, 420, 270
+        220, 410, 10,
+        220, 410, 250
     );
 
-    glow.addColorStop(0, "rgba(24,100,58,0.16)");
+    glow.addColorStop(0, "rgba(24,115,64,.17)");
     glow.addColorStop(1, "rgba(0,0,0,0)");
 
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
-}
 
-// ------------------------------------------------
-// PARTÍCULAS LUMINOSAS
-// ------------------------------------------------
+    // Partículas de fundo
+    for (let i = 0; i < 260; i++) {
+        const x = rand(5, 435);
+        const y = rand(25, 735);
+        const r = rand(.5, 1.8);
 
-function drawParticles() {
-
-    for (let i = 0; i < 180; i++) {
-
-        const x = rand(5, W - 5);
-        const y = rand(35, 730);
-        const size = rand(0.5, 2.1);
-
-        const colors = [
-            "#1b806b",
-            "#287c80",
-            "#54a77c",
-            "#72d9a2"
-        ];
-
-        ctx.globalAlpha = rand(0.12, 0.65);
-        ctx.fillStyle = colors[
-            Math.floor(random() * colors.length)
-        ];
+        ctx.globalAlpha = rand(.15, .65);
+        ctx.fillStyle = choose([
+            "#49a98b", "#43c9a7",
+            "#83dba6", "#388d99"
+        ]);
 
         ctx.shadowBlur = 8;
         ctx.shadowColor = ctx.fillStyle;
 
         ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
     }
 
@@ -140,112 +177,87 @@ function drawParticles() {
     ctx.shadowBlur = 0;
 }
 
-// ------------------------------------------------
+// ================================================
 // ESTRELA DOURADA
-// ------------------------------------------------
+// ================================================
 
-function drawStar() {
-
+function star() {
     const x = 220;
-    const y = 105;
+    const y = 102;
 
-    // Halo externo
+    // Grande halo
     let halo = ctx.createRadialGradient(
-        x, y, 2,
-        x, y, 105
+        x, y, 0,
+        x, y, 115
     );
 
-    halo.addColorStop(0, "rgba(255,246,177,0.9)");
-    halo.addColorStop(0.12, "rgba(255,216,83,0.35)");
-    halo.addColorStop(0.45, "rgba(255,190,55,0.08)");
-    halo.addColorStop(1, "rgba(255,190,55,0)");
+    halo.addColorStop(0, "rgba(255,248,195,.95)");
+    halo.addColorStop(.08, "rgba(255,220,105,.65)");
+    halo.addColorStop(.3, "rgba(255,188,60,.18)");
+    halo.addColorStop(1, "rgba(255,180,40,0)");
 
     ctx.fillStyle = halo;
-    ctx.fillRect(x - 110, y - 110, 220, 220);
+    ctx.fillRect(x - 120, y - 120, 240, 240);
 
-    // Raios principais
-    for (let i = 0; i < 24; i++) {
+    // Raios longos e curtos
+    for (let i = 0; i < 40; i++) {
+        const a = i * Math.PI / 20;
 
-        const angle = (Math.PI * 2 * i) / 24;
-        const length = i % 3 === 0
-            ? rand(55, 105)
-            : rand(18, 65);
-
-        const start = i % 3 === 0 ? 7 : 5;
+        const long = i % 5 === 0;
+        const length = long ? rand(65, 110) : rand(20, 53);
 
         ctx.beginPath();
         ctx.moveTo(
-            x + Math.cos(angle) * start,
-            y + Math.sin(angle) * start
+            x + Math.cos(a) * 5,
+            y + Math.sin(a) * 5
         );
 
         ctx.lineTo(
-            x + Math.cos(angle) * length,
-            y + Math.sin(angle) * length
+            x + Math.cos(a) * length,
+            y + Math.sin(a) * length
         );
 
-        ctx.strokeStyle = i % 3 === 0
-            ? "rgba(255,226,130,0.9)"
-            : "rgba(255,217,110,0.38)";
+        ctx.strokeStyle = long
+            ? "rgba(255,239,169,.95)"
+            : "rgba(255,217,119,.42)";
 
-        ctx.lineWidth = i % 3 === 0 ? 1.8 : 0.8;
-        ctx.shadowColor = "#ffd45e";
+        ctx.lineWidth = long ? 1.5 : .7;
         ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ffd65b";
         ctx.stroke();
     }
 
-    // Estrela de oito pontas
+    // Estrela central de oito pontas
     ctx.beginPath();
 
     for (let i = 0; i < 16; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 8;
+        const r = i % 2 === 0 ? 25 : 6;
 
-        const angle = -Math.PI / 2 + i * Math.PI / 8;
-        const radius = i % 2 === 0 ? 29 : 7;
-
-        const px = x + Math.cos(angle) * radius;
-        const py = y + Math.sin(angle) * radius;
+        const px = x + Math.cos(a) * r;
+        const py = y + Math.sin(a) * r;
 
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
     }
 
     ctx.closePath();
-
-    ctx.fillStyle = "#fff5bd";
-    ctx.shadowColor = "#ffd34f";
+    ctx.fillStyle = "#fff8d4";
     ctx.shadowBlur = 35;
+    ctx.shadowColor = "#ffdf71";
     ctx.fill();
 
-    // Núcleo branco
     ctx.beginPath();
-    ctx.arc(x, y, 5, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowBlur = 30;
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff";
     ctx.fill();
 
     ctx.shadowBlur = 0;
-
-    // Pequenos brilhos ao redor
-    for (let i = 0; i < 38; i++) {
-
-        const angle = rand(0, Math.PI * 2);
-        const radius = rand(35, 95);
-
-        const px = x + Math.cos(angle) * radius;
-        const py = y + Math.sin(angle) * radius;
-
-        ctx.fillStyle = "#ffe8a1";
-        ctx.globalAlpha = rand(0.3, 0.9);
-
-        ctx.fillRect(px, py, rand(1, 2), rand(2, 6));
-    }
-
-    ctx.globalAlpha = 1;
 }
 
-// ------------------------------------------------
-// CÓDIGOS DA ÁRVORE
-// ------------------------------------------------
+// ================================================
+// CÓDIGO DA ÁRVORE
+// ================================================
 
 const snippets = [
     'const tree = new Evergreen();',
@@ -276,283 +288,290 @@ const snippets = [
     'document.createElement("tree");',
     'if (heart.isHappy()) spreadLove();',
     'const memories = new Array("joy");',
-    'while (stars.shine) { believe(); }'
+    'while (stars.shine) { believe(); }',
+    'const root = document.querySelector("life");',
+    'git push origin natal;',
+    'await Promise.resolve("Christmas");'
 ];
 
-const colors = [
-    "#8be89d",
-    "#b5f8a0",
-    "#6cd987",
-    "#a2e68b",
-    "#d2f59c",
-    "#65d5a2",
-    "#e0e9a0"
-];
+function drawTree() {
 
-// Largura da copa em cada altura
-function treeWidth(y) {
+    // Fundo escuro da copa
+    ctx.fillStyle = "#0a3c24";
+    ctx.shadowColor = "#26bd65";
+    ctx.shadowBlur = 24;
+    ctx.fill(silhouette);
 
-    const t = (y - 170) / 510;
+    ctx.shadowBlur = 0;
 
-    // Crescimento progressivo
-    const base = 18 + t * 180;
+    // Recorte: o código não pode ultrapassar os galhos
+    ctx.save();
+    ctx.clip(silhouette);
 
-    // Recortes que formam os galhos
-    const branches = 1 + 0.075 * Math.sin(t * Math.PI * 8);
+    // Camada de profundidade
+    ctx.fillStyle = "rgba(4,28,17,.48)";
+    ctx.fillRect(35, 150, 370, 500);
 
-    return Math.max(12, base * branches);
-}
+    const palette = [
+        "#65e98f",
+        "#91f4a1",
+        "#b4f8a7",
+        "#50d783",
+        "#75dca0",
+        "#d0efa0",
+        "#42c99b"
+    ];
 
-function drawTreeCode() {
+    // Fileiras densas de código
+    let line = 0;
 
-    const startY = 185;
-    const endY = 690;
-    const spacing = 13.2;
+    for (let y = 177; y < 630; y += 11.5) {
 
-    let index = 0;
+        const stagger = line % 2 === 0 ? 0 : 13;
+        const font = rand(7.2, 9.2);
 
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+        ctx.font = `bold ${font}px Consolas, monospace`;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
 
-    for (
-        let y = startY;
-        y <= endY;
-        y += spacing
-    ) {
+        // Vários trechos por fileira
+        for (let x = 32 + stagger; x < 410; x += rand(65, 100)) {
 
-        const width = treeWidth(y);
+            const snippet = choose(snippets);
 
-        const snippet = snippets[index % snippets.length];
-        index++;
+            const color = choose(palette);
 
-        const fontSize = rand(8.2, 9.8);
+            ctx.fillStyle = color;
+            ctx.globalAlpha = rand(.65, 1);
+            ctx.shadowColor = color;
+            ctx.shadowBlur = rand(2, 7);
 
-        ctx.font = `bold ${fontSize}px Consolas, monospace`;
-
-        // Ajusta o código ao espaço da copa
-        let text = snippet;
-
-        while (
-            ctx.measureText(text).width > width * 1.88 &&
-            text.length > 3
-        ) {
-            text = text.slice(0, -1);
-        }
-
-        const color = colors[
-            Math.floor(random() * colors.length)
-        ];
-
-        ctx.fillStyle = color;
-        ctx.globalAlpha = rand(0.65, 1);
-
-        ctx.shadowColor = color;
-        ctx.shadowBlur = rand(3, 9);
-
-        ctx.fillText(text, 220, y);
-
-        // Pequenos símbolos luminosos integrados ao código
-        if (index % 2 === 0) {
-
-            const side = random() > 0.5 ? 1 : -1;
-            const sx = 220 + side * rand(width * 0.55, width);
-
-            const symbols = ["{ }", "</>", "();", "[]", "=>", "01"];
-
-            ctx.font = "bold 10px Consolas";
-            ctx.fillStyle = random() > 0.5
-                ? "#5bffab"
-                : "#63d8eb";
-
-            ctx.shadowBlur = 12;
             ctx.fillText(
-                symbols[Math.floor(random() * symbols.length)],
-                sx,
-                y + rand(-3, 3)
+                snippet,
+                x,
+                y,
+                rand(55, 105)
             );
         }
 
-        ctx.globalAlpha = 1;
-        ctx.shadowBlur = 0;
+        line++;
     }
-}
 
-// ------------------------------------------------
-// CÓDIGOS FLUTUANTES NAS LATERAIS
-// ------------------------------------------------
+    // Camada extra de símbolos de programação
+    const symbols = [
+        "{ }", "</>", "();", "=>", "[]",
+        "0101", "const", "&&", "{}", "git",
+        "return", "null", "0xFF", "</div>"
+    ];
 
-const floatingCodes = [
-    "const = true;",
-    "01010101",
-    "</html>",
-    "git push",
-    "return;",
-    "{ code }",
-    "function()",
-    "npm install",
-    "&& true",
-    "0xFF00AA",
-    "document",
-    "console.log",
-    "=> { }",
-    "commit()",
-    "01001010",
-    "const love",
-    "</tree>",
-    "if (true)"
-];
+    for (let i = 0; i < 105; i++) {
+        const x = rand(55, 385);
+        const y = rand(180, 620);
 
-function drawFloatingCode() {
+        const color = choose([
+            "#b3ff9c",
+            "#55ffc0",
+            "#ffd66a",
+            "#6be8ea",
+            "#7deba1"
+        ]);
 
-    for (let i = 0; i < 75; i++) {
+        ctx.font = `bold ${rand(6, 10)}px Consolas`;
+        ctx.fillStyle = color;
+        ctx.globalAlpha = rand(.5, .95);
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 9;
 
-        const y = rand(160, 710);
-
-        const side = random() > 0.5 ? 1 : -1;
-
-        const x = side === -1
-            ? rand(5, 105)
-            : rand(335, 435);
-
-        const text = floatingCodes[
-            Math.floor(random() * floatingCodes.length)
-        ];
-
-        const size = rand(5.5, 8.5);
-
-        ctx.font = `${random() > 0.7 ? "bold " : ""}${size}px Consolas`;
-
-        ctx.fillStyle = random() > 0.5
-            ? "#4cae83"
-            : "#6ab7ad";
-
-        ctx.globalAlpha = rand(0.12, 0.55);
-        ctx.shadowColor = "#38a88a";
-        ctx.shadowBlur = 5;
-
-        ctx.textAlign = "center";
-        ctx.fillText(text, x, y);
+        ctx.fillText(choose(symbols), x, y);
     }
 
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
+
+    // Pequenos pontos luminosos dentro da copa
+    for (let i = 0; i < 75; i++) {
+        const x = rand(55, 385);
+        const y = rand(190, 620);
+
+        ctx.fillStyle = choose([
+            "#8affac", "#ffe17a", "#63dfe0"
+        ]);
+
+        ctx.globalAlpha = rand(.3, .8);
+        ctx.beginPath();
+        ctx.arc(x, y, rand(.5, 1.5), 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    // Contorno muito discreto, apenas para dar profundidade
+    ctx.strokeStyle = "rgba(88,225,132,.3)";
+    ctx.lineWidth = 1;
+    ctx.stroke(silhouette);
 }
 
-// ------------------------------------------------
-// SÍMBOLOS GRANDES
-// ------------------------------------------------
+// ================================================
+// SÍMBOLOS FLUTUANTES
+// ================================================
 
-function drawSymbols() {
+function floatingSymbols() {
 
-    const symbols = [
-        {x: 145, y: 285, s: "{ }", c: "#56ff9a", size: 27},
-        {x: 295, y: 305, s: "</>", c: "#5effbb", size: 25},
-        {x: 80, y: 410, s: "}", c: "#ffe27a", size: 25},
-        {x: 360, y: 425, s: "{", c: "#ffe27a", size: 25},
-        {x: 135, y: 490, s: "</>", c: "#4effad", size: 22},
-        {x: 305, y: 550, s: "()", c: "#54e9cc", size: 23},
-        {x: 80, y: 605, s: "()", c: "#ffd76b", size: 24},
-        {x: 360, y: 620, s: "{ }", c: "#54edb1", size: 22},
-        {x: 160, y: 670, s: "{}", c: "#4dffae", size: 24},
-        {x: 300, y: 660, s: "</>", c: "#ffd76b", size: 22}
+    const items = [
+        [45, 250, "{", "#b5ff88", 19],
+        [385, 260, "}", "#5affc1", 17],
+        [76, 330, "01", "#ffe179", 10],
+        [360, 350, "</>", "#5affbc", 17],
+        [35, 425, "{}", "#ffe179", 17],
+        [400, 445, "()", "#4df4cc", 17],
+        [72, 515, "</>", "#6effa9", 17],
+        [365, 535, "[]", "#ffe179", 17],
+        [115, 625, "{}", "#5effa7", 18],
+        [320, 635, "</>", "#6ae9ee", 16],
+        [32, 580, "git", "#66c9bc", 10],
+        [405, 580, "01", "#66e7bf", 11]
     ];
 
-    symbols.forEach(symbol => {
+    items.forEach(([x, y, text, color, size]) => {
 
-        ctx.font = `bold ${symbol.size}px Consolas`;
+        ctx.font = `bold ${size}px Consolas`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        ctx.fillStyle = symbol.c;
-        ctx.shadowColor = symbol.c;
-        ctx.shadowBlur = 18;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 17;
 
-        ctx.fillText(
-            symbol.s,
-            symbol.x,
-            symbol.y
-        );
+        ctx.fillText(text, x, y);
     });
 
     ctx.shadowBlur = 0;
 }
 
-// ------------------------------------------------
-// TERMINAL INFERIOR
-// ------------------------------------------------
+// ================================================
+// TRONCO DE CÓDIGO
+// ================================================
+
+function drawTrunk() {
+
+    ctx.fillStyle = "#a9d78a";
+    ctx.shadowColor = "#55c47b";
+    ctx.shadowBlur = 8;
+
+    ctx.textAlign = "center";
+    ctx.font = "bold 9px Consolas";
+
+    const lines = [
+        'const ROOT = {',
+        '  strong: true,',
+        '  alive: true,',
+        '  magic: Infinity',
+        '};'
+    ];
+
+    lines.forEach((text, i) => {
+        ctx.fillText(text, 220, 646 + i * 12);
+    });
+
+    ctx.shadowBlur = 0;
+}
+
+// ================================================
+// TERMINAL
+// ================================================
 
 function drawTerminal() {
 
-    // Halo azul na parte inferior
     const glow = ctx.createRadialGradient(
-        220, 770, 5,
-        220, 770, 190
+        220, 765, 5,
+        220, 765, 180
     );
 
-    glow.addColorStop(0, "rgba(0,160,190,0.18)");
+    glow.addColorStop(0, "rgba(0,175,195,.2)");
     glow.addColorStop(1, "rgba(0,20,30,0)");
 
     ctx.fillStyle = glow;
     ctx.fillRect(0, 690, W, 160);
 
-    // Prompt
-    ctx.textAlign = "left";
+    // Alguns caracteres próximos ao terminal
+    ctx.font = "bold 8px Consolas";
+    ctx.fillStyle = "#63c9ad";
+    ctx.globalAlpha = .55;
+
+    ctx.fillText(
+        'commit("christmas");  git status --happy',
+        55, 728
+    );
+
+    ctx.globalAlpha = 1;
+
+    // Linha de comando
+    ctx.font = "bold 22px Consolas";
     ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
 
-    ctx.font = "bold 23px Consolas";
-
-    ctx.shadowColor = "#4affc1";
+    ctx.fillStyle = "#65ffb2";
+    ctx.shadowColor = "#48ffb1";
     ctx.shadowBlur = 16;
+    ctx.fillText(">", 49, 773);
 
-    ctx.fillStyle = "#5cffad";
-    ctx.fillText(">", 60, 770);
-
-    ctx.fillStyle = "#b5ffd8";
-    ctx.fillText("git push origin natal", 87, 770);
+    ctx.fillStyle = "#c1ffdc";
+    ctx.fillText("git push origin natal", 78, 773);
 
     // Cursor
-    ctx.fillStyle = "#b7fff3";
-    ctx.shadowColor = "#65efff";
+    ctx.fillStyle = "#aafff4";
+    ctx.shadowColor = "#65eeff";
     ctx.shadowBlur = 18;
-
-    ctx.fillRect(365, 758, 11, 25);
+    ctx.fillRect(361, 760, 10, 26);
 
     ctx.shadowBlur = 0;
 
-    // Reflexo inferior
-    const bottom = ctx.createLinearGradient(
-        0, 750, 0, 850
+    // Rodapé
+    ctx.font = "8px Consolas";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#397e69";
+
+    ctx.fillText(
+        "BRANCH: CHRISTMAS   |   STATUS: COMMITTED",
+        220, 821
     );
-
-    bottom.addColorStop(0, "rgba(0,30,35,0)");
-    bottom.addColorStop(1, "rgba(0,30,40,0.8)");
-
-    ctx.fillStyle = bottom;
-    ctx.fillRect(0, 750, W, 100);
 }
 
-// ------------------------------------------------
-// RENDERIZAÇÃO FINAL
-// ------------------------------------------------
+// ================================================
+// FINALIZAÇÃO
+// ================================================
 
 function render() {
 
-    drawBackground();
-    drawParticles();
-    drawFloatingCode();
-    drawStar();
-    drawTreeCode();
-    drawSymbols();
-    drawTerminal();
+    seed = 20261225;
 
+    ctx.clearRect(0, 0, W, H);
+
+    background();
+    drawTree();
+    drawTrunk();
+    floatingSymbols();
+    star();
+    drawTerminal();
 }
 
-render();
+function resize() {
 
-// Redesenha se a tela mudar
-window.addEventListener("resize", render);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    render();
+}
+
+resize();
+
+window.addEventListener("resize", resize);
 
 </script>
-
 </body>
 </html>
