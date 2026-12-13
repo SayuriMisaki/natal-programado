@@ -3,348 +3,290 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas.exe</title>
+
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-html,body {
-  width:100%; height:100%; overflow:hidden;
-  background:#030b10;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-canvas { display:block; width:100%; height:100%; }
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #10251d 0%, #07130f 45%, #030807 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: monospace;
+}
+
+.scene {
+    width: min(95vw, 760px);
+    height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.star {
+    fill: #ffd95b;
+    stroke: #fff0a6;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.tree-fill {
+    fill: #0b422b;
+    stroke: #17643c;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.code {
+    fill: #58d98a;
+    font-size: 13px;
+    opacity: 0.78;
+    letter-spacing: 1px;
+}
+
+.code-bright {
+    fill: #a0ffba;
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+.branch {
+    fill: none;
+    stroke: #267b48;
+    stroke-width: 2;
+    opacity: 0.8;
+}
+
+.orb {
+    stroke: #b8ffd0;
+    stroke-width: 1.5;
+}
+
+.trunk {
+    fill: #704526;
+    stroke: #a36b3e;
+    stroke-width: 3;
+}
+
+.ground {
+    stroke: #1d7042;
+    stroke-width: 2;
+    opacity: 0.7;
+}
+
 </style>
 </head>
+
 <body>
-<canvas id="tree"></canvas>
 
-<script>
-const canvas = document.getElementById("tree");
-const ctx = canvas.getContext("2d");
+<div class="scene">
 
-let W,H,seed=82731;
+<svg viewBox="0 0 760 900"
+     xmlns="http://www.w3.org/2000/svg">
 
-const green = [
-  "#aaff9b","#72ffa6","#c7ffb8",
-  "#53e8a0","#8dffca","#b8ffc0"
-];
+<defs>
 
-const code = [
- "function christmas() {",
- "const natal = true;",
- "git push origin natal",
- "console.log('Merry Christmas');",
- "if (love) celebrate();",
- "let happiness = infinity;",
- "import { magic } from 'christmas';",
- "return new Year();",
- "while (snowing) {",
- "await christmas();",
- "function spreadJoy() {",
- "npm install happiness",
- "const wishes = ['love', 'peace'];",
- "git commit -m 'Christmas'",
- "const future = await dreams;",
- "document.createElement('magic');",
- "for (let star of sky) shine(star);",
- "const snow = new Particle();",
- "try { celebrate(); }",
- "function makeAWish() {",
- "class Christmas extends Magic {",
- "if (year === 2027) celebrate();",
- "return happiness;",
- "const magic = new Christmas();"
-];
+    <!-- Silhueta completa da árvore -->
+    <clipPath id="treeClip">
+        <path d="
+        M380 115
+        L405 185
+        L470 185
+        L426 225
+        L510 235
+        L450 275
+        L535 290
+        L462 335
+        L575 355
+        L480 405
+        L610 435
+        L495 495
+        L650 535
+        L515 600
+        L690 655
+        L515 710
+        L515 755
+        L245 755
+        L245 710
+        L70 655
+        L245 600
+        L110 535
+        L265 495
+        L150 435
+        L280 405
+        L185 355
+        L298 335
+        L225 290
+        L310 275
+        L250 235
+        L334 225
+        L290 185
+        L355 185
+        Z"/>
+    </clipPath>
 
-const symbols = ["{ }","</>","()","[]","&&","=>","01","++"];
+</defs>
 
-function rand(){
-  seed = (seed * 16807) % 2147483647;
-  return (seed-1)/2147483646;
-}
+<!-- ESTRELA -->
+<polygon class="star"
+points="
+380,35
+394,77
+439,77
+403,104
+417,147
+380,120
+343,147
+357,104
+321,77
+366,77
+"/>
 
-function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  W=innerWidth;
-  H=innerHeight;
-  canvas.width=W*dpr;
-  canvas.height=H*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  draw();
-}
+<!-- ÁRVORE -->
+<path class="tree-fill" d="
+M380 115
+L405 185
+L470 185
+L426 225
+L510 235
+L450 275
+L535 290
+L462 335
+L575 355
+L480 405
+L610 435
+L495 495
+L650 535
+L515 600
+L690 655
+L515 710
+L515 755
+L245 755
+L245 710
+L70 655
+L245 600
+L110 535
+L265 495
+L150 435
+L280 405
+L185 355
+L298 335
+L225 290
+L310 275
+L250 235
+L334 225
+L290 185
+L355 185
+Z"/>
 
-// Fundo
-function background(){
-  const bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,"#071219");
-  bg.addColorStop(1,"#02090e");
-  ctx.fillStyle=bg;
-  ctx.fillRect(0,0,W,H);
+<!-- TEXTURA DE CÓDIGO -->
+<g clip-path="url(#treeClip)">
 
-  for(let i=0;i<130;i++){
-    const x=rand()*W;
-    const y=rand()*H;
-    ctx.fillStyle=i%3===0
-      ?"rgba(72,220,190,.4)"
-      :"rgba(100,180,190,.18)";
-    ctx.beginPath();
-    ctx.arc(x,y,rand()*1.1+.4,0,Math.PI*2);
-    ctx.fill();
-  }
-}
+    <g class="code">
+        <text x="300" y="205">const christmas = true;</text>
+        <text x="260" y="235">function buildTree() {</text>
+        <text x="220" y="265">let branches = [];</text>
+        <text x="190" y="295">for (let i = 0; i &lt; 10; i++)</text>
+        <text x="175" y="325">branches.push("evergreen");</text>
+        <text x="155" y="355">return branches;</text>
+        <text x="130" y="385">console.log("Merry Christmas");</text>
+        <text x="120" y="415">if (winter) { snow = true; }</text>
+        <text x="100" y="445">010101  &lt;tree&gt;  010101</text>
+        <text x="90" y="475">while (hope) { keepShining(); }</text>
+        <text x="75" y="505">const lights = ["gold", "green"];</text>
+        <text x="65" y="535">import { joy } from "christmas";</text>
+        <text x="55" y="565">010101010101010101010101</text>
+        <text x="65" y="595">function spreadJoy() { return true; }</text>
+        <text x="45" y="625">if (December) celebrate();</text>
+        <text x="35" y="655">010101  &lt;/tree&gt;  010101</text>
+        <text x="65" y="685">console.log("Peace &amp; Love");</text>
+        <text x="175" y="715">return Christmas;</text>
+    </g>
 
-// Estrela
-function star(x,y){
-  ctx.save();
-  ctx.translate(x,y);
+    <g class="code-bright">
+        <text x="320" y="185">0101</text>
+        <text x="270" y="280">01001011</text>
+        <text x="400" y="280">10101010</text>
+        <text x="230" y="345">const star = true;</text>
+        <text x="390" y="365">0xFF00AA</text>
+        <text x="205" y="430">010101010101</text>
+        <text x="430" y="455">010101010</text>
+        <text x="190" y="515">010101010101010</text>
+        <text x="420" y="550">010101010101</text>
+        <text x="155" y="615">010101010101010101</text>
+        <text x="405" y="635">010101010101010</text>
+        <text x="265" y="735">010101010101</text>
+    </g>
 
-  let glow=ctx.createRadialGradient(0,0,0,0,0,115);
-  glow.addColorStop(0,"rgba(255,255,230,.95)");
-  glow.addColorStop(.15,"rgba(255,215,100,.42)");
-  glow.addColorStop(1,"rgba(255,180,40,0)");
+    <!-- Galhos internos -->
+    <path class="branch" d="
+    M380 140 L380 730
+    M380 245 L300 290
+    M380 245 L460 290
+    M380 330 L255 390
+    M380 330 L505 390
+    M380 430 L215 495
+    M380 430 L545 495
+    M380 535 L160 625
+    M380 535 L600 625
+    M380 630 L260 700
+    M380 630 L500 700
+    "/>
 
-  ctx.fillStyle=glow;
-  ctx.fillRect(-115,-115,230,230);
+    <!-- Enfeites -->
+    <g>
+        <circle class="orb" cx="380" cy="215" r="7" fill="#ffd75e"/>
+        <circle class="orb" cx="330" cy="295" r="8" fill="#e64d5c"/>
+        <circle class="orb" cx="430" cy="315" r="8" fill="#ffd75e"/>
+        <circle class="orb" cx="275" cy="385" r="9" fill="#5ebcff"/>
+        <circle class="orb" cx="480" cy="400" r="9" fill="#e64d5c"/>
+        <circle class="orb" cx="350" cy="430" r="8" fill="#ffd75e"/>
+        <circle class="orb" cx="525" cy="490" r="9" fill="#5ebcff"/>
+        <circle class="orb" cx="220" cy="510" r="9" fill="#e64d5c"/>
+        <circle class="orb" cx="400" cy="535" r="10" fill="#ffd75e"/>
+        <circle class="orb" cx="290" cy="600" r="9" fill="#5ebcff"/>
+        <circle class="orb" cx="490" cy="625" r="10" fill="#e64d5c"/>
+        <circle class="orb" cx="380" cy="680" r="9" fill="#ffd75e"/>
+    </g>
 
-  for(let i=0;i<8;i++){
-    ctx.save();
-    ctx.rotate(i*Math.PI/4);
-    let len=i%2===0?95:43;
+</g>
 
-    let ray=ctx.createLinearGradient(0,-len,0,len);
-    ray.addColorStop(0,"transparent");
-    ray.addColorStop(.5,"#fff");
-    ray.addColorStop(1,"transparent");
+<!-- TRONCO -->
+<rect class="trunk" x="335" y="750"
+width="90" height="95" rx="5"/>
 
-    ctx.strokeStyle=ray;
-    ctx.lineWidth=1.4;
-    ctx.shadowColor="#ffdf80";
-    ctx.shadowBlur=20;
-    ctx.beginPath();
-    ctx.moveTo(0,-len);
-    ctx.lineTo(0,len);
-    ctx.stroke();
-    ctx.restore();
-  }
+<path d="M380 755 V840" stroke="#bd8958"
+stroke-width="2" opacity=".6"/>
 
-  for(let i=0;i<28;i++){
-    const a=i*Math.PI*2/28;
-    ctx.strokeStyle="#ffe9a7";
-    ctx.lineWidth=.8;
-    ctx.shadowBlur=10;
-    ctx.shadowColor="#ffd46d";
-    ctx.beginPath();
-    ctx.moveTo(Math.cos(a)*19,Math.sin(a)*19);
-    ctx.lineTo(Math.cos(a)*35,Math.sin(a)*35);
-    ctx.stroke();
-  }
+<!-- BASE -->
+<path class="ground" d="M170 850 Q380 875 590 850"/>
 
-  const core=ctx.createRadialGradient(0,0,0,0,0,20);
-  core.addColorStop(0,"#fff");
-  core.addColorStop(.35,"#fff6ca");
-  core.addColorStop(1,"rgba(255,190,50,0)");
+<text x="380" y="885"
+text-anchor="middle"
+fill="#62d995"
+font-size="15"
+letter-spacing="5">
+MERRY CHRISTMAS
+</text>
 
-  ctx.fillStyle=core;
-  ctx.shadowBlur=30;
-  ctx.shadowColor="#ffdc75";
-  ctx.beginPath();
-  ctx.arc(0,0,20,0,Math.PI*2);
-  ctx.fill();
-  ctx.restore();
-}
+</svg>
 
-// Galhos orgânicos: cada nível tem pontas e recuos próprios
-function branchShape(cx,top,width,height,level){
-  const count=9;
-  const pts=[];
+</div>
 
-  for(let i=0;i<=count;i++){
-    const p=i/count;
-    const y=top+p*height;
-    const half=width*(.10+.90*p);
-
-    const wave=Math.sin(p*Math.PI*level*2)*width*.025;
-    const edge=half+wave;
-
-    pts.push([cx-edge,y]);
-  }
-
-  for(let i=count;i>=0;i--){
-    const p=i/count;
-    const y=top+p*height;
-    const half=width*(.10+.90*p);
-    const wave=Math.sin(p*Math.PI*level*2)*width*.025;
-
-    pts.push([cx+half+wave,y]);
-  }
-
-  ctx.beginPath();
-  ctx.moveTo(pts[0][0],pts[0][1]);
-  for(let i=1;i<pts.length;i++)
-    ctx.lineTo(pts[i][0],pts[i][1]);
-  ctx.closePath();
-}
-
-// Pequenas folhas de código em galhos separados
-function drawBranch(cx,top,width,height,level){
-  ctx.save();
-
-  branchShape(cx,top,width,height,level);
-  ctx.clip();
-
-  const rows=Math.floor(height/(W<500?10:13));
-  const font=W<500?6.5:8.5;
-
-  for(let r=0;r<rows;r++){
-    const p=(r+.5)/rows;
-    const y=top+p*height;
-
-    const half=width*(.10+.90*p);
-    const wave=Math.sin(p*Math.PI*level*2)*width*.025;
-
-    // Cada linha tem pequenos segmentos com espaços naturais
-    let x=cx-half+wave+rand()*8;
-    const right=cx+half+wave;
-
-    while(x<right-10){
-      const str=code[Math.floor(rand()*code.length)];
-      const size=font*(.82+rand()*.30);
-
-      ctx.font=`${size}px monospace`;
-      const tw=ctx.measureText(str).width;
-
-      if(x+tw>right) break;
-
-      ctx.globalAlpha=.65+rand()*.30;
-      ctx.fillStyle=green[Math.floor(rand()*green.length)];
-      ctx.shadowColor="#39ff91";
-      ctx.shadowBlur=5;
-
-      ctx.fillText(str,x,y);
-      x+=tw+3+rand()*8;
-    }
-  }
-
-  ctx.restore();
-}
-
-// Árvore formada por camadas de galhos
-function tree(cx,top,base,width){
-  const h=base-top;
-
-  // Três camadas sobrepostas
-  const branches=[
-    {y:.035,h:.31,w:.35,n:1},
-    {y:.19,h:.34,w:.61,n:2},
-    {y:.38,h:.35,w:.82,n:3},
-    {y:.57,h:.35,w:1.00,n:4},
-    {y:.76,h:.21,w:1.04,n:5}
-  ];
-
-  branches.forEach((b)=>{
-    drawBranch(
-      cx,
-      top+h*b.y,
-      width*b.w,
-      h*b.h,
-      b.n
-    );
-  });
-
-  // Símbolos integrados à folhagem
-  const ornaments=[
-    [.20,-.26,"{ }","#baff93"],
-    [.30,.30,"</>","#5affdf"],
-    [.44,-.42,"[]","#ffe58d"],
-    [.53,.39,"()","#5affd0"],
-    [.66,-.29,"{ }","#baff93"],
-    [.74,.34,"</>","#5affdf"],
-    [.85,-.15,"[]","#ffe58d"]
-  ];
-
-  ornaments.forEach(o=>{
-    const p=o[0];
-    const side=o[1];
-    const half=width*(.10+.90*p);
-    const x=cx+half*side;
-    const y=top+h*p;
-
-    ctx.font=`bold ${W<500?11:16}px monospace`;
-    ctx.textAlign="center";
-    ctx.fillStyle=o[3];
-    ctx.shadowBlur=12;
-    ctx.shadowColor=o[3];
-    ctx.fillText(o[2],x,y);
-  });
-
-  // Tronco
-  ctx.textAlign="center";
-  ctx.font="9px monospace";
-  ctx.fillStyle="#aaffbd";
-  ctx.shadowBlur=8;
-  ctx.shadowColor="#45ff91";
-  ctx.fillText("{ code }",cx,base+9);
-  ctx.fillText("||  ||",cx,base+20);
-  ctx.shadowBlur=0;
-}
-
-// Pequenos elementos ao redor
-function surroundings(cx,top,base,width){
-  const items=[
-    [-.72,.20,"const"],[.73,.27,"git"],
-    [-.80,.46,"0x"],[.79,.52,"&&"],
-    [-.73,.70,"{}"],[.72,.79,"[]"]
-  ];
-
-  ctx.font="9px monospace";
-  ctx.textAlign="center";
-
-  items.forEach((v,i)=>{
-    ctx.globalAlpha=.45;
-    ctx.fillStyle=green[i%green.length];
-    ctx.fillText(v[2],cx+v[0]*width/2,
-      top+v[1]*(base-top));
-  });
-
-  ctx.globalAlpha=1;
-}
-
-// Terminal
-function terminal(){
-  const text="> git push origin natal";
-  const size=W<500?15:23;
-
-  ctx.font=`bold ${size}px monospace`;
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillStyle="#baffc0";
-  ctx.shadowBlur=17;
-  ctx.shadowColor="#39ff8c";
-
-  ctx.fillText(text,W/2,H*.925);
-
-  const tw=ctx.measureText(text).width;
-  ctx.fillStyle="#e4ffe5";
-  ctx.fillRect(W/2+tw/2+5,H*.925-size/2,3,size);
-  ctx.shadowBlur=0;
-}
-
-function draw(){
-  seed=82731;
-  background();
-
-  const cx=W/2;
-  const top=H*.205;
-  const base=H*.835;
-  const width=Math.min(W*.83,H*.78);
-
-  tree(cx,top,base,width);
-  surroundings(cx,top,base,width);
-  star(cx,H*.145);
-  terminal();
-}
-
-window.addEventListener("resize",resize);
-resize();
-</script>
 </body>
 </html>
