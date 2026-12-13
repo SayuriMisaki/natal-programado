@@ -16,276 +16,203 @@
 body {
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at center, #10251d 0%, #07130f 45%, #030807 100%);
+        radial-gradient(ellipse at center, #10271c, #06110c 65%, #020705);
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    font-family: monospace;
+    overflow: auto;
+    font-family: Consolas, "Courier New", monospace;
 }
 
 .scene {
-    width: min(95vw, 760px);
-    height: 95vh;
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 25px 8px;
 }
 
-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    white-space: pre;
+    text-align: center;
+    font-size: clamp(7px, 1.25vw, 12px);
+    line-height: 1.55;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(55, 255, 125, .35);
 }
 
 .star {
-    fill: #ffd95b;
-    stroke: #fff0a6;
-    stroke-width: 3;
-    stroke-linejoin: round;
+    color: #ffd95a;
+    text-shadow: 0 0 12px #ffcf40;
+    line-height: 1.35;
+    margin-bottom: 8px;
 }
 
-.tree-fill {
-    fill: #0b422b;
-    stroke: #17643c;
-    stroke-width: 4;
-    stroke-linejoin: round;
-}
-
-.code {
-    fill: #58d98a;
-    font-size: 13px;
-    opacity: 0.78;
-    letter-spacing: 1px;
-}
-
-.code-bright {
-    fill: #a0ffba;
-    font-size: 13px;
-    opacity: 0.95;
+.crown {
+    color: #83ffac;
 }
 
 .branch {
-    fill: none;
-    stroke: #267b48;
-    stroke-width: 2;
-    opacity: 0.8;
+    color: #4cdb83;
+}
+
+.deep {
+    color: #229b58;
+}
+
+.bright {
+    color: #b5ffca;
 }
 
 .orb {
-    stroke: #b8ffd0;
-    stroke-width: 1.5;
+    color: #ffd75e;
+    text-shadow: 0 0 8px #ffcc45;
+}
+
+.red {
+    color: #ff6475;
+    text-shadow: 0 0 8px #ff465c;
+}
+
+.blue {
+    color: #65caff;
+    text-shadow: 0 0 8px #45baff;
 }
 
 .trunk {
-    fill: #704526;
-    stroke: #a36b3e;
-    stroke-width: 3;
+    color: #bd8958;
 }
 
-.ground {
-    stroke: #1d7042;
-    stroke-width: 2;
-    opacity: 0.7;
+.footer {
+    color: #64db91;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 12px;
 }
 
+@media (max-width: 500px) {
+    .tree {
+        font-size: 6px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <div class="scene">
+<div class="tree">
 
-<svg viewBox="0 0 760 900"
-     xmlns="http://www.w3.org/2000/svg">
+<!-- ESTRELA FEITA COM CÓDIGO -->
+<div class="star">
+             * const *
+          + true.STAR + 
+       * { STAR = 5 } *
+          + return +
+             *
+</div>
 
-<defs>
+<!-- COPA SUPERIOR -->
+<div class="crown">
+                  const tree = {
+             branches.push("evergreen");
+          if (winter) { grow("pine"); }
+       let christmas = true; const lights = [];
+    function createMagic() { return "Christmas"; }
+       branches.map(branch => branch.glow());
+          console.log("Merry Christmas");
+             const forest = new Tree();
+</div>
 
-    <!-- Silhueta completa da árvore -->
-    <clipPath id="treeClip">
-        <path d="
-        M380 115
-        L405 185
-        L470 185
-        L426 225
-        L510 235
-        L450 275
-        L535 290
-        L462 335
-        L575 355
-        L480 405
-        L610 435
-        L495 495
-        L650 535
-        L515 600
-        L690 655
-        L515 710
-        L515 755
-        L245 755
-        L245 710
-        L70 655
-        L245 600
-        L110 535
-        L265 495
-        L150 435
-        L280 405
-        L185 355
-        L298 335
-        L225 290
-        L310 275
-        L250 235
-        L334 225
-        L290 185
-        L355 185
-        Z"/>
-    </clipPath>
+<!-- SEGUNDA CAMADA -->
+<div class="branch">
+       if (season === "winter") {
+    const branches = ["pine", "fir", "spruce"];
+       for (let i = 0; i &lt; branches.length; i++) {
+    tree.grow(branches[i]); const light = true;
+       import { joy } from "christmas";
+    branches.push("hope", "peace", "love");
+       while (stars.shine) { keepGrowing(); }
+    const ornaments = ["gold", "red", "blue"];
+       console.log("Let it snow!");
+          tree.render("evergreen");
+       }
+</div>
 
-</defs>
+<!-- TERCEIRA CAMADA -->
+<div class="branch">
+    const christmasTree = new Evergreen();
+       branches.forEach(branch => {
+    branch.add("light"); branch.add("magic");
+       if (December) celebrate();
+    const snow = { falling: true, cold: false };
+       function spreadJoy() { return true; }
+    tree.decorate(["*","+", "0101"]);
+       let winter = new Season("December");
+    for (const light of christmasLights) {
+       light.turnOn(); light.glow();
+    }
+       console.log("Peace & Love");
+    const memories = await createMemories();
+       tree.setColor("#16864b");
+    }
+</div>
 
-<!-- ESTRELA -->
-<polygon class="star"
-points="
-380,35
-394,77
-439,77
-403,104
-417,147
-380,120
-343,147
-357,104
-321,77
-366,77
-"/>
+<!-- CAMADA INFERIOR -->
+<div class="deep">
+const forest = new Array("pine", "fir", "spruce");
+    while (christmas === true) {
+tree.branches.push("evergreen", "snow", "light");
+    function makeAWish() { return "Believe"; }
+const code = "010101010101010101010101010101";
+    if (heart.isHappy()) { spreadLove(); }
+tree.decorate(["gold", "silver", "red", "blue"]);
+    const magic = new ChristmasMagic();
+console.log("01001000 01001111 01001100 01001001");
+    for (let i = 0; i &lt; infinity; i++) {
+        tree.keepShining();
+    }
+const season = "The most wonderful time";
+    return christmas;
+}
+</div>
 
-<!-- ÁRVORE -->
-<path class="tree-fill" d="
-M380 115
-L405 185
-L470 185
-L426 225
-L510 235
-L450 275
-L535 290
-L462 335
-L575 355
-L480 405
-L610 435
-L495 495
-L650 535
-L515 600
-L690 655
-L515 710
-L515 755
-L245 755
-L245 710
-L70 655
-L245 600
-L110 535
-L265 495
-L150 435
-L280 405
-L185 355
-L298 335
-L225 290
-L310 275
-L250 235
-L334 225
-L290 185
-L355 185
-Z"/>
+<!-- ENFEITES EM CÓDIGO -->
+<div class="bright">
+       const star = true;   const light = 0xFF;
+    01010101   let hope = true;   01010101
+       tree.glow();       tree.shine();
+    const joy = "Christmas"; const love = true;
+       if (snow) celebrate(); 
+    01001010   01010101   01001010
+</div>
 
-<!-- TEXTURA DE CÓDIGO -->
-<g clip-path="url(#treeClip)">
-
-    <g class="code">
-        <text x="300" y="205">const christmas = true;</text>
-        <text x="260" y="235">function buildTree() {</text>
-        <text x="220" y="265">let branches = [];</text>
-        <text x="190" y="295">for (let i = 0; i &lt; 10; i++)</text>
-        <text x="175" y="325">branches.push("evergreen");</text>
-        <text x="155" y="355">return branches;</text>
-        <text x="130" y="385">console.log("Merry Christmas");</text>
-        <text x="120" y="415">if (winter) { snow = true; }</text>
-        <text x="100" y="445">010101  &lt;tree&gt;  010101</text>
-        <text x="90" y="475">while (hope) { keepShining(); }</text>
-        <text x="75" y="505">const lights = ["gold", "green"];</text>
-        <text x="65" y="535">import { joy } from "christmas";</text>
-        <text x="55" y="565">010101010101010101010101</text>
-        <text x="65" y="595">function spreadJoy() { return true; }</text>
-        <text x="45" y="625">if (December) celebrate();</text>
-        <text x="35" y="655">010101  &lt;/tree&gt;  010101</text>
-        <text x="65" y="685">console.log("Peace &amp; Love");</text>
-        <text x="175" y="715">return Christmas;</text>
-    </g>
-
-    <g class="code-bright">
-        <text x="320" y="185">0101</text>
-        <text x="270" y="280">01001011</text>
-        <text x="400" y="280">10101010</text>
-        <text x="230" y="345">const star = true;</text>
-        <text x="390" y="365">0xFF00AA</text>
-        <text x="205" y="430">010101010101</text>
-        <text x="430" y="455">010101010</text>
-        <text x="190" y="515">010101010101010</text>
-        <text x="420" y="550">010101010101</text>
-        <text x="155" y="615">010101010101010101</text>
-        <text x="405" y="635">010101010101010</text>
-        <text x="265" y="735">010101010101</text>
-    </g>
-
-    <!-- Galhos internos -->
-    <path class="branch" d="
-    M380 140 L380 730
-    M380 245 L300 290
-    M380 245 L460 290
-    M380 330 L255 390
-    M380 330 L505 390
-    M380 430 L215 495
-    M380 430 L545 495
-    M380 535 L160 625
-    M380 535 L600 625
-    M380 630 L260 700
-    M380 630 L500 700
-    "/>
-
-    <!-- Enfeites -->
-    <g>
-        <circle class="orb" cx="380" cy="215" r="7" fill="#ffd75e"/>
-        <circle class="orb" cx="330" cy="295" r="8" fill="#e64d5c"/>
-        <circle class="orb" cx="430" cy="315" r="8" fill="#ffd75e"/>
-        <circle class="orb" cx="275" cy="385" r="9" fill="#5ebcff"/>
-        <circle class="orb" cx="480" cy="400" r="9" fill="#e64d5c"/>
-        <circle class="orb" cx="350" cy="430" r="8" fill="#ffd75e"/>
-        <circle class="orb" cx="525" cy="490" r="9" fill="#5ebcff"/>
-        <circle class="orb" cx="220" cy="510" r="9" fill="#e64d5c"/>
-        <circle class="orb" cx="400" cy="535" r="10" fill="#ffd75e"/>
-        <circle class="orb" cx="290" cy="600" r="9" fill="#5ebcff"/>
-        <circle class="orb" cx="490" cy="625" r="10" fill="#e64d5c"/>
-        <circle class="orb" cx="380" cy="680" r="9" fill="#ffd75e"/>
-    </g>
-
-</g>
+<!-- BOLINHAS -->
+<div>
+<span class="orb">      * const GOLD = true;      </span>
+<span class="red">  * let redLight = true;  </span>
+<span class="blue">     * const BLUE = 0xFF;    </span>
+<span class="orb"> * ornaments.push("gold"); * </span>
+</div>
 
 <!-- TRONCO -->
-<rect class="trunk" x="335" y="750"
-width="90" height="95" rx="5"/>
+<div class="trunk">
+              const trunk = {
+                  wood: true,
+                  roots: "strong",
+                  age: Infinity
+              };
+</div>
 
-<path d="M380 755 V840" stroke="#bd8958"
-stroke-width="2" opacity=".6"/>
+<div class="footer">
+MERRY CHRISTMAS.exe
+</div>
 
-<!-- BASE -->
-<path class="ground" d="M170 850 Q380 875 590 850"/>
-
-<text x="380" y="885"
-text-anchor="middle"
-fill="#62d995"
-font-size="15"
-letter-spacing="5">
-MERRY CHRISTMAS
-</text>
-
-</svg>
-
+</div>
 </div>
 
 </body>
