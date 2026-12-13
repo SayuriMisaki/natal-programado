@@ -4,142 +4,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas.exe</title>
+<title>Christmas.exe | Git Natal</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
-    margin: 0;
     min-height: 100vh;
-    background: radial-gradient(ellipse, #10251a, #06110b 65%, #020705);
+    background: #020807;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: auto;
-    font-family: Consolas, "Courier New", monospace;
+    overflow: hidden;
+    font-family: Consolas, monospace;
 }
 
-.scene {
-    min-height: 100vh;
+.poster {
+    width: min(100vw, 520px);
+    aspect-ratio: 440 / 850;
+    max-height: 100vh;
+    position: relative;
+    background: #04100d;
+    overflow: hidden;
+    box-shadow: 0 0 60px #001a12;
+}
+
+canvas {
     width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 8px;
-    overflow-x: auto;
-}
-
-#tree {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    white-space: pre;
-    font-size: clamp(5px, 1vw, 10px);
-    font-weight: bold;
-    line-height: 1.5;
-    flex-shrink: 0;
-}
-
-.star {
-    color: #ffdc65;
-    text-align: center;
-    text-shadow: 0 0 10px #ffc43c;
-    margin-bottom: 12px;
-    line-height: 1.35;
-}
-
-.row {
-    white-space: pre;
-    height: 1.5em;
-}
-
-.green {
-    color: #55d98a;
-    text-shadow: 0 0 6px #176d3c;
-}
-
-.bright {
-    color: #a5ffbd;
-    text-shadow: 0 0 7px #43d979;
-}
-
-.dark {
-    color: #27864e;
-}
-
-.gold {
-    color: #ffd45c;
-    text-shadow: 0 0 8px #ffb52b;
-}
-
-.red { color: #ff6578; }
-.blue { color: #68caff; }
-
-.trunk {
-    color: #bd8958;
-    text-align: center;
-    line-height: 1.5;
-    margin-top: 5px;
-}
-
-.footer {
-    color: #65d993;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-top: 14px;
+    height: 100%;
+    display: block;
 }
 </style>
 </head>
 
 <body>
-<div class="scene">
-<div id="tree">
 
-<div class="star">
-                    *
-                 * true *
-              * const STAR *
-                 * = 5 *
-                    *
-</div>
-
-</div>
+<div class="poster">
+    <canvas id="christmas"></canvas>
 </div>
 
 <script>
-const tree = document.getElementById("tree");
+const canvas = document.getElementById("christmas");
+const ctx = canvas.getContext("2d");
 
-/*
-Cada número representa a largura de uma linha.
-Os níveis começam mais estreitos e abrem novamente,
-formando os recortes de uma árvore tradicional.
-*/
+const W = 440;
+const H = 850;
 
-const levels = [
-    // Ponta
-    [3, 7, 11, 15, 19, 23],
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Primeiro conjunto de galhos
-    [13, 19, 25, 31, 37, 43],
+canvas.width = W * dpr;
+canvas.height = H * dpr;
 
-    // Segundo conjunto
-    [25, 33, 41, 49, 57, 65],
+ctx.scale(dpr, dpr);
 
-    // Terceiro conjunto
-    [39, 47, 55, 63, 71, 79],
+// Gerador aleatório reproduzível
+let seed = 20261225;
 
-    // Base da copa
-    [53, 61, 69, 77, 85, 93]
-];
+function random() {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+}
 
-const MAX = 93;
+function rand(min, max) {
+    return min + random() * (max - min);
+}
 
-const code = [
+// ------------------------------------------------
+// FUNDO
+// ------------------------------------------------
+
+function drawBackground() {
+
+    const bg = ctx.createRadialGradient(
+        220, 390, 10,
+        220, 400, 510
+    );
+
+    bg.addColorStop(0, "#10251b");
+    bg.addColorStop(0.48, "#07150f");
+    bg.addColorStop(1, "#020807");
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Brilho central atrás da árvore
+    const glow = ctx.createRadialGradient(
+        220, 420, 5,
+        220, 420, 270
+    );
+
+    glow.addColorStop(0, "rgba(24,100,58,0.16)");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+}
+
+// ------------------------------------------------
+// PARTÍCULAS LUMINOSAS
+// ------------------------------------------------
+
+function drawParticles() {
+
+    for (let i = 0; i < 180; i++) {
+
+        const x = rand(5, W - 5);
+        const y = rand(35, 730);
+        const size = rand(0.5, 2.1);
+
+        const colors = [
+            "#1b806b",
+            "#287c80",
+            "#54a77c",
+            "#72d9a2"
+        ];
+
+        ctx.globalAlpha = rand(0.12, 0.65);
+        ctx.fillStyle = colors[
+            Math.floor(random() * colors.length)
+        ];
+
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = ctx.fillStyle;
+
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+}
+
+// ------------------------------------------------
+// ESTRELA DOURADA
+// ------------------------------------------------
+
+function drawStar() {
+
+    const x = 220;
+    const y = 105;
+
+    // Halo externo
+    let halo = ctx.createRadialGradient(
+        x, y, 2,
+        x, y, 105
+    );
+
+    halo.addColorStop(0, "rgba(255,246,177,0.9)");
+    halo.addColorStop(0.12, "rgba(255,216,83,0.35)");
+    halo.addColorStop(0.45, "rgba(255,190,55,0.08)");
+    halo.addColorStop(1, "rgba(255,190,55,0)");
+
+    ctx.fillStyle = halo;
+    ctx.fillRect(x - 110, y - 110, 220, 220);
+
+    // Raios principais
+    for (let i = 0; i < 24; i++) {
+
+        const angle = (Math.PI * 2 * i) / 24;
+        const length = i % 3 === 0
+            ? rand(55, 105)
+            : rand(18, 65);
+
+        const start = i % 3 === 0 ? 7 : 5;
+
+        ctx.beginPath();
+        ctx.moveTo(
+            x + Math.cos(angle) * start,
+            y + Math.sin(angle) * start
+        );
+
+        ctx.lineTo(
+            x + Math.cos(angle) * length,
+            y + Math.sin(angle) * length
+        );
+
+        ctx.strokeStyle = i % 3 === 0
+            ? "rgba(255,226,130,0.9)"
+            : "rgba(255,217,110,0.38)";
+
+        ctx.lineWidth = i % 3 === 0 ? 1.8 : 0.8;
+        ctx.shadowColor = "#ffd45e";
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+    }
+
+    // Estrela de oito pontas
+    ctx.beginPath();
+
+    for (let i = 0; i < 16; i++) {
+
+        const angle = -Math.PI / 2 + i * Math.PI / 8;
+        const radius = i % 2 === 0 ? 29 : 7;
+
+        const px = x + Math.cos(angle) * radius;
+        const py = y + Math.sin(angle) * radius;
+
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
+
+    ctx.closePath();
+
+    ctx.fillStyle = "#fff5bd";
+    ctx.shadowColor = "#ffd34f";
+    ctx.shadowBlur = 35;
+    ctx.fill();
+
+    // Núcleo branco
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowBlur = 30;
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    // Pequenos brilhos ao redor
+    for (let i = 0; i < 38; i++) {
+
+        const angle = rand(0, Math.PI * 2);
+        const radius = rand(35, 95);
+
+        const px = x + Math.cos(angle) * radius;
+        const py = y + Math.sin(angle) * radius;
+
+        ctx.fillStyle = "#ffe8a1";
+        ctx.globalAlpha = rand(0.3, 0.9);
+
+        ctx.fillRect(px, py, rand(1, 2), rand(2, 6));
+    }
+
+    ctx.globalAlpha = 1;
+}
+
+// ------------------------------------------------
+// CÓDIGOS DA ÁRVORE
+// ------------------------------------------------
+
+const snippets = [
     'const tree = new Evergreen();',
     'branches.push("evergreen");',
     'if (winter) { grow("pine"); }',
-    'let christmas = true;',
     'function spreadJoy() { return true; }',
     'console.log("Merry Christmas");',
     'const lights = [true, true];',
@@ -150,7 +261,6 @@ const code = [
     'const love = Infinity;',
     'if (December) celebrate();',
     'tree.render("Christmas");',
-    '01010101 01010101 01010101',
     'const snow = { falling: true };',
     'function grow() { return "pine"; }',
     'tree.add("light", "hope", "love");',
@@ -158,84 +268,291 @@ const code = [
     'const star = true;',
     'let magic = "December";',
     'forest.forEach(tree => tree.shine());',
-    'const winter = new Season();'
+    'const winter = new Season();',
+    '01010101 01010101 01010101',
+    'return christmas;',
+    'git.commit("christmas");',
+    'const joy = await createMagic();',
+    'document.createElement("tree");',
+    'if (heart.isHappy()) spreadLove();',
+    'const memories = new Array("joy");',
+    'while (stars.shine) { believe(); }'
 ];
 
-let codeIndex = 0;
-let rowIndex = 0;
+const colors = [
+    "#8be89d",
+    "#b5f8a0",
+    "#6cd987",
+    "#a2e68b",
+    "#d2f59c",
+    "#65d5a2",
+    "#e0e9a0"
+];
 
-function getCode(width) {
-    let result = "";
+// Largura da copa em cada altura
+function treeWidth(y) {
 
-    while (result.length < width) {
-        let next = code[codeIndex % code.length];
-        codeIndex++;
+    const t = (y - 170) / 510;
 
-        if (result.length > 0) result += "  ";
-        result += next;
-    }
+    // Crescimento progressivo
+    const base = 18 + t * 180;
 
-    return result.slice(0, width);
+    // Recortes que formam os galhos
+    const branches = 1 + 0.075 * Math.sin(t * Math.PI * 8);
+
+    return Math.max(12, base * branches);
 }
 
-function addRow(width, level, position) {
-    const row = document.createElement("div");
-    row.className = "row";
+function drawTreeCode() {
 
-    const indent = Math.floor((MAX - width) / 2);
+    const startY = 185;
+    const endY = 690;
+    const spacing = 13.2;
 
-    row.textContent =
-        " ".repeat(indent) + getCode(width);
+    let index = 0;
 
-    if (rowIndex % 6 === 0) {
-        row.classList.add("bright");
-    } else if (rowIndex % 3 === 0) {
-        row.classList.add("dark");
-    } else {
-        row.classList.add("green");
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (
+        let y = startY;
+        y <= endY;
+        y += spacing
+    ) {
+
+        const width = treeWidth(y);
+
+        const snippet = snippets[index % snippets.length];
+        index++;
+
+        const fontSize = rand(8.2, 9.8);
+
+        ctx.font = `bold ${fontSize}px Consolas, monospace`;
+
+        // Ajusta o código ao espaço da copa
+        let text = snippet;
+
+        while (
+            ctx.measureText(text).width > width * 1.88 &&
+            text.length > 3
+        ) {
+            text = text.slice(0, -1);
+        }
+
+        const color = colors[
+            Math.floor(random() * colors.length)
+        ];
+
+        ctx.fillStyle = color;
+        ctx.globalAlpha = rand(0.65, 1);
+
+        ctx.shadowColor = color;
+        ctx.shadowBlur = rand(3, 9);
+
+        ctx.fillText(text, 220, y);
+
+        // Pequenos símbolos luminosos integrados ao código
+        if (index % 2 === 0) {
+
+            const side = random() > 0.5 ? 1 : -1;
+            const sx = 220 + side * rand(width * 0.55, width);
+
+            const symbols = ["{ }", "</>", "();", "[]", "=>", "01"];
+
+            ctx.font = "bold 10px Consolas";
+            ctx.fillStyle = random() > 0.5
+                ? "#5bffab"
+                : "#63d8eb";
+
+            ctx.shadowBlur = 12;
+            ctx.fillText(
+                symbols[Math.floor(random() * symbols.length)],
+                sx,
+                y + rand(-3, 3)
+            );
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
     }
-
-    tree.appendChild(row);
-    rowIndex++;
 }
 
-// Montagem das camadas.
-levels.forEach((level, levelIndex) => {
-    level.forEach((width, position) => {
-        addRow(width, levelIndex, position);
+// ------------------------------------------------
+// CÓDIGOS FLUTUANTES NAS LATERAIS
+// ------------------------------------------------
+
+const floatingCodes = [
+    "const = true;",
+    "01010101",
+    "</html>",
+    "git push",
+    "return;",
+    "{ code }",
+    "function()",
+    "npm install",
+    "&& true",
+    "0xFF00AA",
+    "document",
+    "console.log",
+    "=> { }",
+    "commit()",
+    "01001010",
+    "const love",
+    "</tree>",
+    "if (true)"
+];
+
+function drawFloatingCode() {
+
+    for (let i = 0; i < 75; i++) {
+
+        const y = rand(160, 710);
+
+        const side = random() > 0.5 ? 1 : -1;
+
+        const x = side === -1
+            ? rand(5, 105)
+            : rand(335, 435);
+
+        const text = floatingCodes[
+            Math.floor(random() * floatingCodes.length)
+        ];
+
+        const size = rand(5.5, 8.5);
+
+        ctx.font = `${random() > 0.7 ? "bold " : ""}${size}px Consolas`;
+
+        ctx.fillStyle = random() > 0.5
+            ? "#4cae83"
+            : "#6ab7ad";
+
+        ctx.globalAlpha = rand(0.12, 0.55);
+        ctx.shadowColor = "#38a88a";
+        ctx.shadowBlur = 5;
+
+        ctx.textAlign = "center";
+        ctx.fillText(text, x, y);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+}
+
+// ------------------------------------------------
+// SÍMBOLOS GRANDES
+// ------------------------------------------------
+
+function drawSymbols() {
+
+    const symbols = [
+        {x: 145, y: 285, s: "{ }", c: "#56ff9a", size: 27},
+        {x: 295, y: 305, s: "</>", c: "#5effbb", size: 25},
+        {x: 80, y: 410, s: "}", c: "#ffe27a", size: 25},
+        {x: 360, y: 425, s: "{", c: "#ffe27a", size: 25},
+        {x: 135, y: 490, s: "</>", c: "#4effad", size: 22},
+        {x: 305, y: 550, s: "()", c: "#54e9cc", size: 23},
+        {x: 80, y: 605, s: "()", c: "#ffd76b", size: 24},
+        {x: 360, y: 620, s: "{ }", c: "#54edb1", size: 22},
+        {x: 160, y: 670, s: "{}", c: "#4dffae", size: 24},
+        {x: 300, y: 660, s: "</>", c: "#ffd76b", size: 22}
+    ];
+
+    symbols.forEach(symbol => {
+
+        ctx.font = `bold ${symbol.size}px Consolas`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = symbol.c;
+        ctx.shadowColor = symbol.c;
+        ctx.shadowBlur = 18;
+
+        ctx.fillText(
+            symbol.s,
+            symbol.x,
+            symbol.y
+        );
     });
-});
 
-// Enfeites de código.
-const decorations = document.createElement("div");
-decorations.className = "row";
-decorations.innerHTML =
-    '<span class="gold">      * const GOLD = true; </span>' +
-    '<span class="red"> * RED </span>' +
-    '<span class="blue"> * BLUE *</span>';
+    ctx.shadowBlur = 0;
+}
 
-tree.appendChild(decorations);
+// ------------------------------------------------
+// TERMINAL INFERIOR
+// ------------------------------------------------
 
-// Tronco.
-const trunk = document.createElement("div");
-trunk.className = "trunk";
-trunk.textContent =
-`                  |||
-                  |||
-                  |||
-             const ROOT = {
-                strong: true,
-                alive: true
-             };`;
+function drawTerminal() {
 
-tree.appendChild(trunk);
+    // Halo azul na parte inferior
+    const glow = ctx.createRadialGradient(
+        220, 770, 5,
+        220, 770, 190
+    );
 
-// Rodapé.
-const footer = document.createElement("div");
-footer.className = "footer";
-footer.textContent = "MERRY CHRISTMAS.exe";
-tree.appendChild(footer);
+    glow.addColorStop(0, "rgba(0,160,190,0.18)");
+    glow.addColorStop(1, "rgba(0,20,30,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 690, W, 160);
+
+    // Prompt
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+
+    ctx.font = "bold 23px Consolas";
+
+    ctx.shadowColor = "#4affc1";
+    ctx.shadowBlur = 16;
+
+    ctx.fillStyle = "#5cffad";
+    ctx.fillText(">", 60, 770);
+
+    ctx.fillStyle = "#b5ffd8";
+    ctx.fillText("git push origin natal", 87, 770);
+
+    // Cursor
+    ctx.fillStyle = "#b7fff3";
+    ctx.shadowColor = "#65efff";
+    ctx.shadowBlur = 18;
+
+    ctx.fillRect(365, 758, 11, 25);
+
+    ctx.shadowBlur = 0;
+
+    // Reflexo inferior
+    const bottom = ctx.createLinearGradient(
+        0, 750, 0, 850
+    );
+
+    bottom.addColorStop(0, "rgba(0,30,35,0)");
+    bottom.addColorStop(1, "rgba(0,30,40,0.8)");
+
+    ctx.fillStyle = bottom;
+    ctx.fillRect(0, 750, W, 100);
+}
+
+// ------------------------------------------------
+// RENDERIZAÇÃO FINAL
+// ------------------------------------------------
+
+function render() {
+
+    drawBackground();
+    drawParticles();
+    drawFloatingCode();
+    drawStar();
+    drawTreeCode();
+    drawSymbols();
+    drawTerminal();
+
+}
+
+render();
+
+// Redesenha se a tela mudar
+window.addEventListener("resize", render);
 
 </script>
+
 </body>
 </html>
