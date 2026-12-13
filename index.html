@@ -13,16 +13,17 @@
     box-sizing: border-box;
 }
 
-body {
-    background: #03090e;
+html, body {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
-    font-family: monospace;
+    background: #030a0f;
 }
 
 canvas {
     display: block;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
 }
 </style>
 </head>
@@ -38,47 +39,36 @@ const ctx = canvas.getContext("2d");
 
 let W, H;
 
-// Códigos que formarão a árvore
 const codigos = [
     "function christmas() {",
     "const natal = true;",
-    "console.log('Merry Christmas');",
     "git push origin natal",
-    "while (snowing) {",
-    "let happiness = infinity;",
+    "console.log('Merry Christmas');",
     "if (love) celebrate();",
+    "let happiness = infinity;",
     "import { magic } from 'christmas';",
     "return new Year();",
-    "const tree = document.createElement('tree');",
-    "for (let star of sky) shine(star);",
-    "010101010101010",
-    "class Christmas extends Magic {",
-    "npm install happiness",
     "const wishes = ['love', 'peace'];",
-    "try { celebrate(); }",
+    "while (snowing) {",
     "await christmas();",
     "function spreadJoy() { }",
-    "git commit -m 'Christmas'",
-    "let dreams = true;",
-    "document.createElement('magic');",
+    "npm install happiness",
     "const snow = new Particle();",
-    "if (year === 2027) {",
-    "return happiness;",
-    "while (true) { love(); }",
-    "console.log('✨');",
+    "git commit -m 'Christmas'",
+    "010101010101010",
+    "class Christmas extends Magic {",
     "const future = await dreams;",
-    "010010101001",
-    "function makeAWish() {",
-    "git branch -M christmas"
+    "document.createElement('magic');",
+    "for (let star of sky) shine(star);"
 ];
 
 const cores = [
-    "#a6ff9b",
-    "#64ff9a",
-    "#baffc9",
-    "#42e6a4",
-    "#d2ffb2",
-    "#7dffca"
+    "#baffaa",
+    "#72ffa5",
+    "#a1ffce",
+    "#54e9a0",
+    "#d0ffb9",
+    "#48cfa0"
 ];
 
 function ajustarTela() {
@@ -91,40 +81,35 @@ function ajustarTela() {
     canvas.width = W * dpr;
     canvas.height = H * dpr;
 
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     desenhar();
 }
 
-// Fundo
+// Fundo escuro
 function desenharFundo() {
 
-    const fundo = ctx.createLinearGradient(0, 0, 0, H);
+    const gradiente = ctx.createLinearGradient(0, 0, 0, H);
 
-    fundo.addColorStop(0, "#071017");
-    fundo.addColorStop(0.5, "#020a10");
-    fundo.addColorStop(1, "#06151c");
+    gradiente.addColorStop(0, "#071117");
+    gradiente.addColorStop(0.55, "#020a10");
+    gradiente.addColorStop(1, "#07151b");
 
-    ctx.fillStyle = fundo;
+    ctx.fillStyle = gradiente;
     ctx.fillRect(0, 0, W, H);
 
     // Partículas estáticas
-    for (let i = 0; i < 115; i++) {
+    for (let i = 0; i < 110; i++) {
 
-        const x = ((i * 173.7) % W);
-        const y = ((i * 97.3) % H);
-
-        const tamanho = 0.5 + (i % 4) * 0.45;
+        const x = (i * 173.7 + 31) % W;
+        const y = (i * 97.3 + 17) % H;
 
         ctx.beginPath();
-        ctx.arc(x, y, tamanho, 0, Math.PI * 2);
+        ctx.arc(x, y, 0.6 + (i % 3) * 0.5, 0, Math.PI * 2);
 
         ctx.fillStyle = i % 3 === 0
-            ? "rgba(65,220,200,0.45)"
-            : "rgba(90,170,180,0.22)";
+            ? "rgba(66,220,190,0.4)"
+            : "rgba(100,180,190,0.2)";
 
         ctx.fill();
     }
@@ -136,65 +121,63 @@ function desenharEstrela(x, y) {
     ctx.save();
     ctx.translate(x, y);
 
-    // Aura
+    // Aura externa
     const aura = ctx.createRadialGradient(
-        0, 0, 2,
-        0, 0, 115
+        0, 0, 1,
+        0, 0, 105
     );
 
     aura.addColorStop(0, "rgba(255,255,230,0.9)");
-    aura.addColorStop(0.12, "rgba(255,215,100,0.4)");
-    aura.addColorStop(0.4, "rgba(255,180,50,0.12)");
-    aura.addColorStop(1, "rgba(255,180,50,0)");
+    aura.addColorStop(0.15, "rgba(255,220,110,0.35)");
+    aura.addColorStop(0.45, "rgba(255,190,50,0.09)");
+    aura.addColorStop(1, "rgba(255,190,50,0)");
 
     ctx.fillStyle = aura;
-    ctx.fillRect(-120, -120, 240, 240);
+    ctx.fillRect(-110, -110, 220, 220);
 
     // Raios principais
     for (let i = 0; i < 8; i++) {
 
-        const angulo = i * Math.PI / 4;
-        const longo = i % 2 === 0 ? 105 : 48;
-
         ctx.save();
-        ctx.rotate(angulo);
+        ctx.rotate(i * Math.PI / 4);
+
+        const comprimento = i % 2 === 0 ? 95 : 42;
 
         const raio = ctx.createLinearGradient(
-            0, -longo, 0, longo
+            0, -comprimento, 0, comprimento
         );
 
         raio.addColorStop(0, "rgba(255,210,100,0)");
-        raio.addColorStop(0.45, "#ffe8a0");
         raio.addColorStop(0.5, "#ffffff");
-        raio.addColorStop(0.55, "#ffe8a0");
+        raio.addColorStop(0.55, "#ffe6a0");
         raio.addColorStop(1, "rgba(255,210,100,0)");
 
         ctx.strokeStyle = raio;
-        ctx.lineWidth = i % 2 === 0 ? 2 : 1;
+        ctx.lineWidth = i % 2 === 0 ? 1.7 : 1;
 
-        ctx.shadowColor = "#ffd15e";
-        ctx.shadowBlur = 20;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "#ffda70";
 
         ctx.beginPath();
-        ctx.moveTo(0, -longo);
-        ctx.lineTo(0, longo);
+        ctx.moveTo(0, -comprimento);
+        ctx.lineTo(0, comprimento);
         ctx.stroke();
 
         ctx.restore();
     }
 
-    // Raios pequenos
+    // Pequenos raios
     for (let i = 0; i < 24; i++) {
 
         const angulo = i * Math.PI * 2 / 24;
 
         const inicio = 19;
-        const fim = 28 + (i % 4) * 5;
+        const fim = 27 + (i % 3) * 5;
 
-        ctx.strokeStyle = "rgba(255,224,145,0.9)";
-        ctx.lineWidth = 1;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = "#ffd66b";
+        ctx.strokeStyle = "#ffe5a2";
+        ctx.lineWidth = 0.8;
+        ctx.shadowBlur = 9;
+        ctx.shadowColor = "#ffd36c";
 
         ctx.beginPath();
 
@@ -211,162 +194,203 @@ function desenharEstrela(x, y) {
         ctx.stroke();
     }
 
-    // Núcleo luminoso
+    // Núcleo branco
     const centro = ctx.createRadialGradient(
         0, 0, 0,
-        0, 0, 23
+        0, 0, 21
     );
 
     centro.addColorStop(0, "#ffffff");
-    centro.addColorStop(0.2, "#fffde0");
-    centro.addColorStop(0.5, "#ffe18b");
+    centro.addColorStop(0.25, "#fffbdc");
+    centro.addColorStop(0.55, "#ffe18a");
     centro.addColorStop(1, "rgba(255,190,50,0)");
 
     ctx.fillStyle = centro;
     ctx.shadowBlur = 30;
-    ctx.shadowColor = "#ffdc73";
+    ctx.shadowColor = "#ffdf83";
 
     ctx.beginPath();
-    ctx.arc(0, 0, 23, 0, Math.PI * 2);
+    ctx.arc(0, 0, 21, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
 }
 
-// Árvore de códigos
+// Construção organizada da árvore
 function desenharArvore() {
 
     const centro = W / 2;
 
-    const topo = H * 0.205;
+    // Largura controlada
+    const larguraArvore = Math.min(W * 0.58, 650);
+
+    const topo = H * 0.225;
     const base = H * 0.79;
 
-    const altura = base - topo;
+    const alturaArvore = base - topo;
+
+    const linhas = 29;
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    let indice = 0;
+    // Camadas de código
+    for (let i = 0; i < linhas; i++) {
 
-    // Camadas horizontais
-    for (let linha = 0; linha < 25; linha++) {
+        const progresso = (i + 1) / linhas;
 
-        const progresso = linha / 25;
+        const y = topo + progresso * alturaArvore;
 
-        const y = topo + progresso * altura;
+        // Cada linha aumenta progressivamente
+        const larguraLinha = 24 + larguraArvore * progresso;
 
-        const largura = 12 + progresso * W * 0.37;
+        // Margens internas para preservar o formato
+        const larguraUtil = larguraLinha * 0.88;
 
-        const quantidade = 1 + Math.floor(progresso * 8);
+        const fonte = W < 500 ? 7 : 9;
 
-        for (let coluna = 0; coluna < quantidade; coluna++) {
+        ctx.font = `${fonte}px monospace`;
 
-            const posicao = quantidade === 1
-                ? 0
-                : coluna / (quantidade - 1) - 0.5;
+        // Escolhe um código para cada linha
+        const codigo = codigos[
+            (i * 7 + 3) % codigos.length
+        ];
 
-            const x = centro + posicao * largura;
+        // Monta uma linha contínua de códigos
+        let texto = codigo;
+        let contador = 0;
 
-            const codigo = codigos[
-                (indice * 7 + linha * 3) % codigos.length
+        while (
+            ctx.measureText(texto).width < larguraUtil &&
+            contador < 12
+        ) {
+            texto += "   " + codigos[
+                (i * 7 + contador * 3 + 5) % codigos.length
             ];
 
-            const cor = cores[
-                (indice + linha) % cores.length
-            ];
-
-            const fonte = W < 450 ? 7.5 : 10;
-
-            ctx.font = `${fonte}px monospace`;
-
-            ctx.fillStyle = cor;
-            ctx.shadowColor = "#35ff85";
-            ctx.shadowBlur = 7;
-
-            ctx.globalAlpha = 0.75 + (indice % 3) * 0.1;
-
-            ctx.fillText(codigo, x, y);
-
-            indice++;
+            contador++;
         }
-    }
 
-    // Camada de caracteres dispersos
-    ctx.font = "9px monospace";
-
-    const simbolos = [
-        "{ }", "</>", "()", "[]", "01",
-        "&&", "=>", "++", "{}", "/>",
-        "λ", "const", "git", "0x"
-    ];
-
-    for (let i = 0; i < 65; i++) {
-
-        const progresso = (i * 0.618033) % 1;
-
-        const y = topo + progresso * altura;
-
-        const limite = progresso * W * 0.39;
-
-        const x = centro +
-            (Math.sin(i * 12.989) * limite);
-
-        ctx.globalAlpha = 0.4 + (i % 4) * 0.12;
+        // Ajusta o texto ao tamanho do galho
+        ctx.globalAlpha = 0.65 + (i % 4) * 0.08;
 
         ctx.fillStyle = cores[i % cores.length];
 
+        ctx.shadowColor = "#38ff91";
+        ctx.shadowBlur = 7;
+
         ctx.fillText(
-            simbolos[i % simbolos.length],
-            x,
-            y
+            texto,
+            centro,
+            y,
+            larguraUtil
         );
+
+        // Pequenos símbolos nas pontas dos galhos
+        ctx.globalAlpha = 0.85;
+        ctx.font = `${fonte + 1}px monospace`;
+
+        ctx.fillStyle = "#70ffc1";
+
+        const ponta = larguraUtil / 2;
+
+        if (i % 2 === 0) {
+
+            ctx.fillText(
+                "<",
+                centro - ponta - 5,
+                y
+            );
+
+            ctx.fillText(
+                ">",
+                centro + ponta + 5,
+                y
+            );
+        }
     }
+
+    // Três níveis de galhos destacados
+    const niveis = [0.34, 0.58, 0.81];
+
+    niveis.forEach((nivel, index) => {
+
+        const y = topo + nivel * alturaArvore;
+        const largura = larguraArvore * nivel * 0.85;
+
+        ctx.strokeStyle = "rgba(80,255,160,0.45)";
+        ctx.lineWidth = 0.7;
+        ctx.shadowBlur = 9;
+        ctx.shadowColor = "#42ff9c";
+
+        ctx.beginPath();
+        ctx.moveTo(centro - largura / 2, y);
+        ctx.lineTo(centro, y + 15);
+        ctx.lineTo(centro + largura / 2, y);
+        ctx.stroke();
+    });
+
+    // Tronco
+    ctx.font = "9px monospace";
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#83ffc0";
+    ctx.shadowColor = "#3cff9d";
+    ctx.shadowBlur = 8;
+
+    ctx.fillText(
+        "{ code }",
+        centro,
+        base + 13
+    );
+
+    ctx.fillText(
+        "||  ||",
+        centro,
+        base + 25
+    );
 
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
 }
 
-// Terminal
+// Terminal inferior
 function desenharTerminal() {
 
-    const y = H * 0.915;
+    const tamanho = W < 500 ? 15 : 23;
 
+    ctx.font = `bold ${tamanho}px monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    const tamanho = W < 450 ? 17 : 25;
+    const texto = "> git push origin natal";
 
-    ctx.font = `bold ${tamanho}px monospace`;
-
-    ctx.shadowColor = "#35ff83";
+    ctx.fillStyle = "#aaffba";
+    ctx.shadowColor = "#39ff8a";
     ctx.shadowBlur = 18;
 
-    ctx.fillStyle = "#a9ffb7";
-
     ctx.fillText(
-        "> git push origin natal",
+        texto,
         W / 2,
-        y
+        H * 0.92
     );
 
     ctx.shadowBlur = 0;
 
-    // Cursor estático
-    const larguraTexto = ctx.measureText(
-        "> git push origin natal"
-    ).width;
+    // Cursor
+    const larguraTexto = ctx.measureText(texto).width;
 
-    ctx.fillStyle = "#caffd3";
+    ctx.fillStyle = "#d2ffda";
 
     ctx.fillRect(
         W / 2 + larguraTexto / 2 + 5,
-        y - tamanho / 2,
+        H * 0.92 - tamanho / 2,
         3,
         tamanho
     );
 }
 
-// Desenho completo
+// Renderização final
 function desenhar() {
 
     desenharFundo();
@@ -381,7 +405,6 @@ function desenhar() {
     desenharTerminal();
 }
 
-// Redesenha apenas quando a tela muda
 window.addEventListener("resize", ajustarTela);
 
 ajustarTela();
