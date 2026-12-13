@@ -1,0 +1,273 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #10251a,
+            #020907 80%
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: auto;
+    font-family: Consolas, monospace;
+}
+
+/* ESPAÇO DA ÁRVORE */
+
+.scene {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 8px;
+}
+
+/* CONJUNTO DA ARTE */
+
+.art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: Consolas, monospace;
+    font-size: clamp(5px, 1.05vw, 10px);
+    font-weight: bold;
+    line-height: 1.65;
+
+    white-space: pre;
+}
+
+/* ESTRELA */
+
+.star {
+    position: relative;
+
+    width: 230px;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 12px;
+    isolation: isolate;
+
+    animation: starFloat 3s ease-in-out infinite;
+}
+
+/* FORMATO DA ESTRELA */
+
+.star-shape {
+    position: absolute;
+
+    width: 95px;
+    height: 95px;
+
+    background: linear-gradient(
+        145deg,
+        #fff9d6,
+        #ffe58a,
+        #ffbd45,
+        #e99528
+    );
+
+    clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 95%,
+        50% 72%,
+        21% 95%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+    );
+
+    filter:
+        drop-shadow(0 0 5px #ffdf72)
+        drop-shadow(0 0 12px #ffb52b)
+        drop-shadow(0 0 25px #ffad32);
+
+    animation: starGlow 2s ease-in-out infinite alternate;
+
+    z-index: 1;
+}
+
+/* TEXTO NO CENTRO */
+
+.star-code {
+    position: absolute;
+    z-index: 2;
+
+    color: #fff8cf;
+    font-size: 9px;
+    line-height: 1.5;
+    text-align: center;
+
+    text-shadow: 0 0 7px #ffb52b;
+}
+
+/* PARTÍCULAS */
+
+.sparkle {
+    position: absolute;
+    z-index: 3;
+
+    color: #ffe7a0;
+    font-size: 12px;
+
+    text-shadow: 0 0 8px #ffc34d;
+
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.sparkle-1 {
+    top: 12px;
+    left: 42px;
+}
+
+.sparkle-2 {
+    top: 40px;
+    right: 28px;
+    animation-delay: .5s;
+}
+
+.sparkle-3 {
+    bottom: 25px;
+    left: 25px;
+    animation-delay: 1s;
+}
+
+.sparkle-4 {
+    bottom: 12px;
+    right: 48px;
+    animation-delay: .7s;
+}
+
+.sparkle-5 {
+    top: 0;
+    right: 75px;
+    animation-delay: 1.3s;
+}
+
+/* ÁRVORE */
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.branch {
+    white-space: pre;
+    text-align: center;
+    width: max-content;
+    max-width: 100%;
+}
+
+/* CORES DOS GALHOS */
+
+.g {
+    color: #55dc8a;
+    text-shadow: 0 0 6px #176d3c;
+}
+
+.l {
+    color: #a8ffb8;
+    text-shadow: 0 0 8px #43d979;
+}
+
+.d {
+    color: #278b50;
+}
+
+.c {
+    color: #5ce6d0;
+    text-shadow: 0 0 7px #25cdb4;
+}
+
+.y {
+    color: #ffdb72;
+    text-shadow: 0 0 8px #ffb52b;
+}
+
+.r {
+    color: #ff7584;
+}
+
+/* TRONCO */
+
+.trunk {
+    color: #c59a6c;
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+/* RODAPÉ */
+
+.footer {
+    color: #65d993;
+    letter-spacing: 3px;
+    font-size: 9px;
+    margin-top: 15px;
+    text-shadow: 0 0 8px #278b50;
+}
+
+/* ANIMAÇÕES DA ESTRELA */
+
+@keyframes starGlow {
+
+    from {
+        transform: scale(.96) rotate(-3deg);
+        filter: drop-shadow(0 0 8px #ffbd45);
+    }
+
+    to {
+        transform: scale(1.06) rotate(3deg);
+
+        filter:
+            drop-shadow(0 0 12px #fff1a8)
+            drop-shadow(0 0 25px #ffbf35);
+    }
+}
+
+@keyframes starFloat {
+
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+@keyframes twinkle {
+
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
