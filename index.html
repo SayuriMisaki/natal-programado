@@ -9,260 +9,129 @@
 <style>
 * { box-sizing: border-box; }
 
-html, body {
-    margin: 0;
-    width: 100%;
-    min-height: 100%;
-    background: #020807;
-}
-
 body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #10251a, #020907 80%);
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
     overflow: auto;
     font-family: Consolas, monospace;
 }
 
-.poster {
-    position: relative;
-    width: min(100vw, 520px, 61.18vh);
-    aspect-ratio: 440 / 850;
-    background: #030b09;
-    overflow: hidden;
-    box-shadow: 0 0 65px #001b13;
+.scene {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 8px;
 }
 
-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
+.art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Consolas, monospace;
+    font-size: clamp(5px, 1.05vw, 10px);
+    font-weight: bold;
+    line-height: 1.65;
+    white-space: pre;
 }
+
+.star {
+    color: #ffdf72;
+    text-align: center;
+    text-shadow: 0 0 12px #ffbf35;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.branch {
+    white-space: pre;
+    text-align: center;
+    width: max-content;
+    max-width: 100%;
+}
+
+.g { color: #55dc8a; text-shadow: 0 0 6px #176d3c; }
+.l { color: #a8ffb8; text-shadow: 0 0 8px #43d979; }
+.d { color: #278b50; }
+.c { color: #5ce6d0; text-shadow: 0 0 7px #25cdb4; }
+.y { color: #ffdb72; text-shadow: 0 0 8px #ffb52b; }
+.r { color: #ff7584; }
+
+.trunk {
+    color: #c59a6c;
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+.footer {
+    color: #65d993;
+    letter-spacing: 3px;
+    font-size: 9px;
+    margin-top: 15px;
+    text-shadow: 0 0 8px #278b50;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="poster">
-    <canvas id="art"></canvas>
+<div class="scene">
+<div class="art">
+
+<div class="star">
+                 *
+             * true *
+          * const STAR *
+             * = 5 *
+                *
+</div>
+
+<div class="tree" id="tree"></div>
+
+<div class="trunk">
+             |||
+             |||
+       const ROOT = {
+          strong: true,
+          alive: true
+       };
+</div>
+
+<div class="footer">
+   MERRY CHRISTMAS.exe
+</div>
+
+</div>
 </div>
 
 <script>
-const canvas = document.getElementById("art");
-const ctx = canvas.getContext("2d");
 
-const W = 440;
-const H = 850;
+/*
+ * CHRISTMAS TREE
+ * A árvore é composta por linhas reais de código.
+ * Cada linha ocupa uma posição calculada na copa.
+ */
 
-let seed = 20261225;
+const tree = document.getElementById("tree");
 
-function random() {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-}
-
-function rand(min, max) {
-    return min + random() * (max - min);
-}
-
-function choose(array) {
-    return array[Math.floor(random() * array.length)];
-}
-
-// ================================================
-// ÁRVORE: SILHUETA DE GALHOS EM CAMADAS
-// ================================================
-
-function treePath() {
-    const p = new Path2D();
-
-    p.moveTo(220, 155);
-
-    // Ponta superior
-    p.lineTo(242, 207);
-    p.lineTo(270, 207);
-    p.lineTo(249, 237);
-
-    // Primeiro conjunto de galhos
-    p.lineTo(300, 268);
-    p.lineTo(266, 297);
-    p.lineTo(325, 330);
-    p.lineTo(279, 363);
-
-    // Segundo conjunto
-    p.lineTo(350, 402);
-    p.lineTo(292, 441);
-    p.lineTo(375, 484);
-    p.lineTo(295, 524);
-
-    // Terceiro conjunto
-    p.lineTo(395, 570);
-    p.lineTo(286, 620);
-
-    // Tronco superior da copa
-    p.lineTo(286, 638);
-    p.lineTo(154, 638);
-    p.lineTo(154, 620);
-
-    // Lado esquerdo
-    p.lineTo(45, 570);
-    p.lineTo(145, 524);
-    p.lineTo(65, 484);
-    p.lineTo(148, 441);
-    p.lineTo(90, 402);
-    p.lineTo(161, 363);
-    p.lineTo(115, 330);
-    p.lineTo(174, 297);
-    p.lineTo(140, 268);
-    p.lineTo(191, 237);
-    p.lineTo(170, 207);
-    p.lineTo(198, 207);
-
-    p.closePath();
-    return p;
-}
-
-const silhouette = treePath();
-
-// ================================================
-// FUNDO
-// ================================================
-
-function background() {
-    const bg = ctx.createRadialGradient(
-        220, 390, 15,
-        220, 410, 520
-    );
-
-    bg.addColorStop(0, "#10251b");
-    bg.addColorStop(.42, "#09170f");
-    bg.addColorStop(1, "#020807");
-
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    const glow = ctx.createRadialGradient(
-        220, 410, 10,
-        220, 410, 250
-    );
-
-    glow.addColorStop(0, "rgba(24,115,64,.17)");
-    glow.addColorStop(1, "rgba(0,0,0,0)");
-
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
-
-    // Partículas de fundo
-    for (let i = 0; i < 260; i++) {
-        const x = rand(5, 435);
-        const y = rand(25, 735);
-        const r = rand(.5, 1.8);
-
-        ctx.globalAlpha = rand(.15, .65);
-        ctx.fillStyle = choose([
-            "#49a98b", "#43c9a7",
-            "#83dba6", "#388d99"
-        ]);
-
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = ctx.fillStyle;
-
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
-}
-
-// ================================================
-// ESTRELA DOURADA
-// ================================================
-
-function star() {
-    const x = 220;
-    const y = 102;
-
-    // Grande halo
-    let halo = ctx.createRadialGradient(
-        x, y, 0,
-        x, y, 115
-    );
-
-    halo.addColorStop(0, "rgba(255,248,195,.95)");
-    halo.addColorStop(.08, "rgba(255,220,105,.65)");
-    halo.addColorStop(.3, "rgba(255,188,60,.18)");
-    halo.addColorStop(1, "rgba(255,180,40,0)");
-
-    ctx.fillStyle = halo;
-    ctx.fillRect(x - 120, y - 120, 240, 240);
-
-    // Raios longos e curtos
-    for (let i = 0; i < 40; i++) {
-        const a = i * Math.PI / 20;
-
-        const long = i % 5 === 0;
-        const length = long ? rand(65, 110) : rand(20, 53);
-
-        ctx.beginPath();
-        ctx.moveTo(
-            x + Math.cos(a) * 5,
-            y + Math.sin(a) * 5
-        );
-
-        ctx.lineTo(
-            x + Math.cos(a) * length,
-            y + Math.sin(a) * length
-        );
-
-        ctx.strokeStyle = long
-            ? "rgba(255,239,169,.95)"
-            : "rgba(255,217,119,.42)";
-
-        ctx.lineWidth = long ? 1.5 : .7;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "#ffd65b";
-        ctx.stroke();
-    }
-
-    // Estrela central de oito pontas
-    ctx.beginPath();
-
-    for (let i = 0; i < 16; i++) {
-        const a = -Math.PI / 2 + i * Math.PI / 8;
-        const r = i % 2 === 0 ? 25 : 6;
-
-        const px = x + Math.cos(a) * r;
-        const py = y + Math.sin(a) * r;
-
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-    }
-
-    ctx.closePath();
-    ctx.fillStyle = "#fff8d4";
-    ctx.shadowBlur = 35;
-    ctx.shadowColor = "#ffdf71";
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#fff";
-    ctx.fill();
-
-    ctx.shadowBlur = 0;
-}
-
-// ================================================
-// CÓDIGO DA ÁRVORE
-// ================================================
-
-const snippets = [
+const code = [
     'const tree = new Evergreen();',
     'branches.push("evergreen");',
     'if (winter) { grow("pine"); }',
+    'let christmas = true;',
     'function spreadJoy() { return true; }',
     'console.log("Merry Christmas");',
     'const lights = [true, true];',
@@ -280,298 +149,117 @@ const snippets = [
     'const star = true;',
     'let magic = "December";',
     'forest.forEach(tree => tree.shine());',
-    'const winter = new Season();',
-    '01010101 01010101 01010101',
-    'return christmas;',
     'git.commit("christmas");',
     'const joy = await createMagic();',
-    'document.createElement("tree");',
-    'if (heart.isHappy()) spreadLove();',
-    'const memories = new Array("joy");',
+    'return christmas;',
+    'const memories = ["joy", "peace"];',
     'while (stars.shine) { believe(); }',
-    'const root = document.querySelector("life");',
-    'git push origin natal;',
-    'await Promise.resolve("Christmas");'
+    'document.createElement("tree");'
 ];
 
-function drawTree() {
+let codeIndex = 0;
 
-    // Fundo escuro da copa
-    ctx.fillStyle = "#0a3c24";
-    ctx.shadowColor = "#26bd65";
-    ctx.shadowBlur = 24;
-    ctx.fill(silhouette);
+/*
+ * As camadas possuem larguras independentes.
+ * Isso cria os recortes dos galhos.
+ */
 
-    ctx.shadowBlur = 0;
+const layers = [
 
-    // Recorte: o código não pode ultrapassar os galhos
-    ctx.save();
-    ctx.clip(silhouette);
+    // Ponta superior
+    [9, 15, 21, 27, 33],
 
-    // Camada de profundidade
-    ctx.fillStyle = "rgba(4,28,17,.48)";
-    ctx.fillRect(35, 150, 370, 500);
+    // Primeiro conjunto de galhos
+    [19, 27, 35, 43, 51, 59],
 
-    const palette = [
-        "#65e98f",
-        "#91f4a1",
-        "#b4f8a7",
-        "#50d783",
-        "#75dca0",
-        "#d0efa0",
-        "#42c99b"
-    ];
+    // Segundo conjunto
+    [33, 43, 53, 63, 73, 83],
 
-    // Fileiras densas de código
-    let line = 0;
+    // Terceiro conjunto
+    [49, 61, 73, 85, 97, 109],
 
-    for (let y = 177; y < 630; y += 11.5) {
+    // Base
+    [65, 79, 93, 107, 121]
+];
 
-        const stagger = line % 2 === 0 ? 0 : 13;
-        const font = rand(7.2, 9.2);
+/*
+ * Monta linhas com trechos de código.
+ * Os caracteres são texto real, não desenhos.
+ */
 
-        ctx.font = `bold ${font}px Consolas, monospace`;
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "left";
+function makeCode(width) {
 
-        // Vários trechos por fileira
-        for (let x = 32 + stagger; x < 410; x += rand(65, 100)) {
+    let line = "";
 
-            const snippet = choose(snippets);
+    while (line.length < width) {
 
-            const color = choose(palette);
+        const fragment = code[codeIndex % code.length];
 
-            ctx.fillStyle = color;
-            ctx.globalAlpha = rand(.65, 1);
-            ctx.shadowColor = color;
-            ctx.shadowBlur = rand(2, 7);
+        codeIndex++;
 
-            ctx.fillText(
-                snippet,
-                x,
-                y,
-                rand(55, 105)
-            );
+        if (line.length > 0) {
+            line += "  ";
         }
 
-        line++;
+        line += fragment;
     }
 
-    // Camada extra de símbolos de programação
-    const symbols = [
-        "{ }", "</>", "();", "=>", "[]",
-        "0101", "const", "&&", "{}", "git",
-        "return", "null", "0xFF", "</div>"
-    ];
-
-    for (let i = 0; i < 105; i++) {
-        const x = rand(55, 385);
-        const y = rand(180, 620);
-
-        const color = choose([
-            "#b3ff9c",
-            "#55ffc0",
-            "#ffd66a",
-            "#6be8ea",
-            "#7deba1"
-        ]);
-
-        ctx.font = `bold ${rand(6, 10)}px Consolas`;
-        ctx.fillStyle = color;
-        ctx.globalAlpha = rand(.5, .95);
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 9;
-
-        ctx.fillText(choose(symbols), x, y);
-    }
-
-    ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
-
-    // Pequenos pontos luminosos dentro da copa
-    for (let i = 0; i < 75; i++) {
-        const x = rand(55, 385);
-        const y = rand(190, 620);
-
-        ctx.fillStyle = choose([
-            "#8affac", "#ffe17a", "#63dfe0"
-        ]);
-
-        ctx.globalAlpha = rand(.3, .8);
-        ctx.beginPath();
-        ctx.arc(x, y, rand(.5, 1.5), 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    ctx.restore();
-    ctx.globalAlpha = 1;
-
-    // Contorno muito discreto, apenas para dar profundidade
-    ctx.strokeStyle = "rgba(88,225,132,.3)";
-    ctx.lineWidth = 1;
-    ctx.stroke(silhouette);
+    return line.slice(0, width);
 }
 
-// ================================================
-// SÍMBOLOS FLUTUANTES
-// ================================================
+/*
+ * Cada linha é centralizada dentro da largura máxima.
+ */
 
-function floatingSymbols() {
+const MAX_WIDTH = 121;
 
-    const items = [
-        [45, 250, "{", "#b5ff88", 19],
-        [385, 260, "}", "#5affc1", 17],
-        [76, 330, "01", "#ffe179", 10],
-        [360, 350, "</>", "#5affbc", 17],
-        [35, 425, "{}", "#ffe179", 17],
-        [400, 445, "()", "#4df4cc", 17],
-        [72, 515, "</>", "#6effa9", 17],
-        [365, 535, "[]", "#ffe179", 17],
-        [115, 625, "{}", "#5effa7", 18],
-        [320, 635, "</>", "#6ae9ee", 16],
-        [32, 580, "git", "#66c9bc", 10],
-        [405, 580, "01", "#66e7bf", 11]
-    ];
+let row = 0;
 
-    items.forEach(([x, y, text, color, size]) => {
+layers.forEach((layer, level) => {
 
-        ctx.font = `bold ${size}px Consolas`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+    layer.forEach((width, position) => {
 
-        ctx.fillStyle = color;
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 17;
+        const element = document.createElement("div");
 
-        ctx.fillText(text, x, y);
+        element.className = "branch";
+
+        const indent = Math.floor(
+            (MAX_WIDTH - width) / 2
+        );
+
+        element.style.paddingLeft = indent + "ch";
+        element.style.paddingRight = indent + "ch";
+
+        element.textContent = makeCode(width);
+
+        if (row % 7 === 0) {
+            element.classList.add("l");
+        } else if (row % 3 === 0) {
+            element.classList.add("d");
+        } else {
+            element.classList.add("g");
+        }
+
+        tree.appendChild(element);
+
+        row++;
+
     });
 
-    ctx.shadowBlur = 0;
-}
+});
 
-// ================================================
-// TRONCO DE CÓDIGO
-// ================================================
+// Pequenos enfeites escritos como código
+const ornaments = document.createElement("div");
+ornaments.className = "branch";
 
-function drawTrunk() {
+ornaments.innerHTML =
+    '<span class="y">* const GOLD = true;</span> ' +
+    '<span class="r">* RED</span> ' +
+    '<span class="c">* BLUE</span>';
 
-    ctx.fillStyle = "#a9d78a";
-    ctx.shadowColor = "#55c47b";
-    ctx.shadowBlur = 8;
-
-    ctx.textAlign = "center";
-    ctx.font = "bold 9px Consolas";
-
-    const lines = [
-        'const ROOT = {',
-        '  strong: true,',
-        '  alive: true,',
-        '  magic: Infinity',
-        '};'
-    ];
-
-    lines.forEach((text, i) => {
-        ctx.fillText(text, 220, 646 + i * 12);
-    });
-
-    ctx.shadowBlur = 0;
-}
-
-// ================================================
-// TERMINAL
-// ================================================
-
-function drawTerminal() {
-
-    const glow = ctx.createRadialGradient(
-        220, 765, 5,
-        220, 765, 180
-    );
-
-    glow.addColorStop(0, "rgba(0,175,195,.2)");
-    glow.addColorStop(1, "rgba(0,20,30,0)");
-
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 690, W, 160);
-
-    // Alguns caracteres próximos ao terminal
-    ctx.font = "bold 8px Consolas";
-    ctx.fillStyle = "#63c9ad";
-    ctx.globalAlpha = .55;
-
-    ctx.fillText(
-        'commit("christmas");  git status --happy',
-        55, 728
-    );
-
-    ctx.globalAlpha = 1;
-
-    // Linha de comando
-    ctx.font = "bold 22px Consolas";
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-
-    ctx.fillStyle = "#65ffb2";
-    ctx.shadowColor = "#48ffb1";
-    ctx.shadowBlur = 16;
-    ctx.fillText(">", 49, 773);
-
-    ctx.fillStyle = "#c1ffdc";
-    ctx.fillText("git push origin natal", 78, 773);
-
-    // Cursor
-    ctx.fillStyle = "#aafff4";
-    ctx.shadowColor = "#65eeff";
-    ctx.shadowBlur = 18;
-    ctx.fillRect(361, 760, 10, 26);
-
-    ctx.shadowBlur = 0;
-
-    // Rodapé
-    ctx.font = "8px Consolas";
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#397e69";
-
-    ctx.fillText(
-        "BRANCH: CHRISTMAS   |   STATUS: COMMITTED",
-        220, 821
-    );
-}
-
-// ================================================
-// FINALIZAÇÃO
-// ================================================
-
-function render() {
-
-    seed = 20261225;
-
-    ctx.clearRect(0, 0, W, H);
-
-    background();
-    drawTree();
-    drawTrunk();
-    floatingSymbols();
-    star();
-    drawTerminal();
-}
-
-function resize() {
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    render();
-}
-
-resize();
-
-window.addEventListener("resize", resize);
+tree.appendChild(ornaments);
 
 </script>
+
 </body>
 </html>
